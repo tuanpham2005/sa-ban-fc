@@ -51,7 +51,7 @@ export default function Dashboard() {
         <Pitch formation={formation} squad={squad} mini />
         <div className="pitch-footer"><div><small>Team Color</small><strong>{a?.team_color ? `${a.team_color.name} · ${a.team_color.eligible}/${a.team_color.required}` : 'Chưa chọn'}</strong></div>
           <div><small>Chiến thuật</small><strong>{gameplay.config.selectors.style[tactics[mode].style]}</strong></div>
-          <div><small>Nguồn cầu thủ</small><strong>{lineupStatus}</strong></div>
+          <div><small>Nguồn cầu thủ</small><strong>{a?.data_status === 'verified' ? <Link to="/players?status=verified">Garena Việt Nam ↗</Link> : lineupStatus}</strong></div>
           <Link className="button button--quiet" to="/tactics"><Settings2 size={17} /> Chiến thuật</Link></div></Panel>
       <Panel><div className="panel-heading"><div><h2>Phân tích chiến thuật</h2><p>Điểm theo đội hình và thiết lập hiện tại</p></div>
         <InfoTip>Thang điểm mô hình từ 0 đến 100. Mỗi chế độ có bộ trọng số riêng.</InfoTip></div>

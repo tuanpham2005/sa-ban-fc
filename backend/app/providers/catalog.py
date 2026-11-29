@@ -1,5 +1,6 @@
 import json
 import unicodedata
+from datetime import date
 from pathlib import Path
 from random import Random
 
@@ -140,7 +141,59 @@ def seed_catalog(db: Session, demo: bool) -> None:
                         rationale=reason,
                     )
                 )
+    seed_published_cards(db, ROOT / 'database' / 'seeds' / 'garena_vn_cards.json')
     db.commit()
+
+
+def seed_published_cards(db: Session, path: Path) -> None:
+    data = json.loads(path.read_text(encoding='utf-8'))
+    for code, name in data['countries'].items():
+        if db.get(Nationality, code) is None:
+            db.add(Nationality(code=code, name=name))
+    for code, name in data['clubs'].items():
+        if db.get(Club, code) is None:
+            db.add(Club(id=code, name=name))
+    for season in data['seasons']:
+        code = season['code']
+        if db.get(CardSeason, code) is None:
+            db.add(CardSeason(code=code, name=season['name']))
+        published_on = date.fromisoformat(season['published_on'])
+        for entry in season['cards']:
+            profile = entry['player']
+            search_name = search_key(profile['name'])
+            player = db.scalar(
+                select(Player).where(
+                    Player.search_name == search_name, Player.nationality_code == profile['nationality_code']
+                )
+            )
+            if player is None:
+                player = Player(search_name=search_name, **profile)
+                db.add(player)
+                db.flush()
+            if db.scalar(
+                select(PlayerCard.id).where(PlayerCard.player_id == player.id, PlayerCard.season_code == code)
+            ):
+                continue
+            stats = entry['stats']
+            positions = entry['positions']
+            if set(stats) - STATS.keys() or set(positions) - POSITION_GROUPS.keys() or not positions:
+                raise ValueError(f'Unknown stat or position in the publication for {player.name}, {code}.')
+            db.add(
+                PlayerCard(
+                    player_id=player.id,
+                    season_code=code,
+                    ovr=entry['ovr'],
+                    salary=entry['salary'],
+                    status='verified',
+                    source=entry['source'],
+                    published_on=published_on,
+                    positions=[
+                        CardPosition(position=position, priority=i) for i, position in enumerate(positions)
+                    ],
+                    stats=[PlayerStat(key=key, value=value) for key, value in stats.items()],
+                    traits=[PlayerTrait(name=name) for name in entry.get('traits', [])],
+                )
+            )
 
 
 def seed_demo_cards(db: Session, path: Path) -> None:

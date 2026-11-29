@@ -49,7 +49,7 @@ def test_catalog_search_and_analysis_modes(client):
     assert len(catalog['formations']) == 14
     assert len(catalog['presets']) == 12
     assert client.get('/api/players?q=adrian%20vega').json()['total'] == 2
-    assert client.get('/api/players?position=GK').json()['total'] == 3
+    assert client.get('/api/players?position=GK&status=demo').json()['total'] == 3
     conditions = {'squad': demo(client)}
     manager = client.post('/api/analysis', json={**conditions, 'mode': 'manager'}).json()
     manually = client.post('/api/analysis', json={**conditions, 'mode': 'manual'}).json()
@@ -57,6 +57,39 @@ def test_catalog_search_and_analysis_modes(client):
     assert manager['components']['meta_compatibility'] is None and manager['data_status'] == 'demo'
     assert manager['slot_scores']['3-0']['score'] != manually['slot_scores']['3-0']['score']
     assert 'predicted_win_rate' not in manager
+
+
+def test_garena_catalog_and_starter_use_only_published_card_data(client):
+    response = client.get('/api/players?q=kylian%20mbappe&status=verified').json()
+    assert response['total'] == 1
+    card = response['items'][0]
+    assert (card['season'], card['ovr'], card['salary']) == ('26TOTS', 126, 33)
+    assert card['stats']['finishing'] == 133
+    assert 'strength' not in card['stats'] and card['attack_work'] is None
+    assert card['published_on'] == '2026-06-29' and card['source'].startswith('https://fconline.garena.vn/')
+    assert client.get('/api/players?status=verified&max_bp=9000000000000000').json()['total'] == 0
+    keeper = client.get('/api/players?q=tran%20trung%20kien&position=GK&status=verified').json()['items'][0]
+    assert keeper['stats']['gk_reflexes'] == 119
+    assert 'Phản ứng nhanh GK' in keeper['traits']
+    score = client.get(f'/api/players/{card["id"]}/score?position=ST&mode=manager').json()
+    assert score['score'] is not None and score['coverage'] == 80
+    assert {'physical', 'passing', 'traits'} <= set(score['missing'])
+
+    starter = client.get('/api/catalog/starter').json()
+    cards = starter.pop('cards')
+    assert len(cards) == len({row['player_id'] for row in cards}) == 11
+    assert {row['status'] for row in cards} == {'verified'}
+    for mode in ('manager', 'manual'):
+        result = client.post('/api/analysis', json={'squad': starter, 'mode': mode}).json()
+        assert result['starters'] == 11 and result['salary'] == 303 and result['salary_cap'] == 310
+        assert result['bp'] is None and result['missing_prices'] == 11
+        assert all(score['fit'] in {'primary', 'secondary'} for score in result['slot_scores'].values())
+        assert any(conflict['code'] == 'published-coverage' for conflict in result['conflicts'])
+    recommendation = client.post(
+        '/api/coach', json={'squad': starter, 'mode': 'manager', 'question': 'Giữ nguyên 11 cầu thủ'}
+    ).json()
+    assert recommendation['source'] == 'rules'
+    assert recommendation['optimization']['options']
 
 
 def test_auth_owner_isolation_stale_writes_and_tactic_versions(client):
@@ -138,7 +171,7 @@ def test_no_duplicate_identity_with_different_cards(client):
 
 
 def test_optimizer_keeps_distinct_people_and_team_color_under_budget(client):
-    cards = client.get('/api/players?limit=32').json()['items']
+    cards = client.get('/api/players?status=demo&limit=32').json()['items']
     by_id = {card['id']: card for card in cards}
     payload = {
         'mode': 'manual',

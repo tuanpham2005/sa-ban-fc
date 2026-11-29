@@ -16,7 +16,8 @@ export default function Players() {
   const [checked, setChecked] = useState<number[]>([]);
   const [selected, setSelected] = useState<PlayerCard | null>(null);
   const query = search.get('q') ?? '';
-  const url = new URLSearchParams({ q: query, page: String(page), limit: '12' });
+  const source = search.get('status') ?? '';
+  const url = new URLSearchParams({ q: query, page: String(page), limit: '12', status: source });
   Object.entries(filters).forEach(([key, value]) => { if (value) url.set(key, value); });
   const results = useApi<PageResult<PlayerCard>>(`/players?${url}`);
   const choices = [
@@ -24,13 +25,22 @@ export default function Players() {
     ['nationality', 'Quốc tịch', catalog.countries], ['season', 'Mùa thẻ', catalog.seasons],
     ['status', 'Nguồn', [{ id: 'demo', name: 'Demo' }, { id: 'verified', name: 'Đã xác minh' }, { id: 'unverified', name: 'Chưa xác minh' }]],
   ] as const;
-  function filter(key: keyof typeof filters, value: string) { setFilters({ ...filters, [key]: value }); setPage(1); }
+  function filter(key: keyof typeof filters, value: string) {
+    if (key === 'status') {
+      const next = new URLSearchParams(search);
+      if (value) next.set('status', value); else next.delete('status');
+      setSearch(next, { replace: true });
+    } else setFilters({ ...filters, [key]: value });
+    setPage(1);
+  }
   return <div className="stack"><Heading title="Cơ sở cầu thủ" actions={<Link className="button button--secondary" to={`/comparison${checked.length ? `?players=${checked.join(',')}` : ''}`}>So sánh {checked.length || ''} thẻ</Link>}>
-    Tìm theo tên, vị trí, mùa thẻ và nguồn dữ liệu.</Heading>
+    Tra cứu chỉ số gốc theo ảnh công bố của Garena Việt Nam. Mở chi tiết thẻ để xem ngày và nguồn.</Heading>
     <Panel className="stack"><div className="filters"><Field label="Tên cầu thủ"><input value={query} placeholder="Nhập tên…" maxLength={100} onChange={(event) => {
-      setPage(1); setSearch(event.target.value ? { q: event.target.value } : {}, { replace: true });
+      const next = new URLSearchParams(search);
+      if (event.target.value) next.set('q', event.target.value); else next.delete('q');
+      setPage(1); setSearch(next, { replace: true });
     }} /></Field>
-      {choices.map(([key, label, options]) => <Field key={key} label={label}><select value={filters[key]} onChange={(event) => filter(key, event.target.value)}><option value="">Tất cả</option>
+      {choices.map(([key, label, options]) => <Field key={key} label={label}><select value={key === 'status' ? source : filters[key]} onChange={(event) => filter(key, event.target.value)}><option value="">Tất cả</option>
         {options.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}</select></Field>)}</div>
       <div className="numeric-filters"><Field label="OVR tối thiểu"><input type="number" min={1} max={160} value={filters.min_ovr} placeholder="Bất kỳ" onChange={(event) => filter('min_ovr', event.target.value)} /></Field>
         <Field label="Lương tối đa"><input type="number" min={1} max={99} value={filters.max_salary} placeholder="Bất kỳ" onChange={(event) => filter('max_salary', event.target.value)} /></Field>
@@ -42,7 +52,7 @@ export default function Players() {
         <tbody>{results.data.items.map((card) => <tr key={card.id}><td><input type="checkbox" aria-label={`So sánh ${card.name} ${card.season}`} checked={checked.includes(card.id)} disabled={checked.length >= 3 && !checked.includes(card.id)}
           onChange={() => setChecked(checked.includes(card.id) ? checked.filter((id) => id !== card.id) : [...checked, card.id])} /></td>
           <td><button type="button" className="table-player" onClick={() => setSelected(card)}><span className="avatar">{initials(card.name)}</span><span><b>{card.name}</b><small>{card.season} · {card.club}</small></span></button></td>
-          <td>{card.positions.join(' / ')}</td><td><b>{card.ovr}</b></td><td>{card.salary}</td><td>{shortBp(card.bp)}</td><td><span className="badge">{statusLabels[card.status]}</span></td></tr>)}</tbody></table></div>
+          <td>{card.positions.join(' / ')}</td><td><b>{card.ovr}</b></td><td>{card.salary}</td><td>{shortBp(card.bp)}</td><td><span className="badge">{card.published_on ? 'Garena VN' : statusLabels[card.status]}</span></td></tr>)}</tbody></table></div>
       <div className="pager"><Button aria-label="Trang trước" disabled={page <= 1} onClick={() => setPage(page - 1)}><ArrowLeft size={16} /> Trước</Button>
         <span>Trang {page} / {Math.ceil(results.data.total / results.data.limit)}</span><Button aria-label="Trang sau" disabled={page * results.data.limit >= results.data.total} onClick={() => setPage(page + 1)}>Sau <ArrowRight size={16} /></Button></div>
     </Panel> : <Empty title="Không tìm thấy thẻ">Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</Empty>}

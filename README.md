@@ -74,7 +74,11 @@ Tạo quản trị viên bằng `python -m app.seed --admin-email admin@example.
 
 Chỉ thêm `OPENAI_API_KEY` vào môi trường backend rồi khởi động lại API. Trong Builder, gửi ảnh PNG, JPEG hoặc WebP, rồi xác nhận từng thẻ khớp trong danh mục. Trong AI Coach, LLM chọn trọng tâm dựa trên kết quả đã tính từ engine. [Tài liệu OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
-Cơ sở có 35 thẻ demo cho 30 hồ sơ giả lập. Chỉ số, giá BP, mùa thẻ và HLV demo được gắn nhãn. Các thanh trượt thể hiện tham số Lab. Những mục 1vs1 đã đối chiếu và trần lương có nguồn theo phiên bản. [Trần lương 04/11/2026](https://fconline.garena.vn/ban-tin-cap-nhat-04-11-2026/) · [Chiến thuật 1vs1](https://fconline.garena.vn/gameplay-moi-12th/) · [Chế độ Giả lập](https://fconline.garena.vn/big-update-gioi-thieu-che-do-gia-lap-manager-mode/)
+API nạp 44 thẻ đã đối chiếu từ ảnh công bố của Garena Việt Nam ở mức +1, cấp 1. Mỗi thẻ có ngày và liên kết kiểm chứng. Đội xuất phát 3-4-3 dùng 11 thẻ từ bộ này với tổng lương 303/310. Sau khi đăng nhập, ứng dụng ưu tiên mở đội đã lưu. [26UP](https://fconline.garena.vn/mua-the-26up/) · [ICON The Moment](https://fconline.garena.vn/icon-the-moment-t11-2026/) · [26TOTS](https://fconline.garena.vn/26-team-of-the-season/) · [26 Vietnam Best](https://fconline.garena.vn/mua-the-moi-26-vietnam-best/) · [Infinite Prime](https://fconline.garena.vn/mua-the-dac-biet-infinite-prime-t8-2026/)
+
+Dùng bộ lọc **Đã xác minh** ở mục **Cơ sở cầu thủ** và **Xếp đội hình**. Seed lưu ở `database/seeds/garena_vn_cards.json`. Với cơ sở SQL Server đã triển khai, chạy `alembic upgrade head` rồi `python -m app.seed`. Lệnh nạp lặp lại giữ ID của các thẻ đã có. 35 thẻ và HLV demo được gắn nhãn riêng. Các thanh trượt thể hiện tham số Lab. [Trần lương 04/11/2026](https://fconline.garena.vn/ban-tin-cap-nhat-04-11-2026/) · [Chiến thuật 1vs1](https://fconline.garena.vn/gameplay-moi-12th/) · [Chế độ Giả lập](https://fconline.garena.vn/big-update-gioi-thieu-che-do-gia-lap-manager-mode/)
+
+Danh mục thẻ là ảnh chụp tại thời điểm Garena công bố. Những trường chưa có, gồm giá BP, xu hướng công/thủ và nhiều chỉ số thành phần, hiển thị dấu gạch ngang. Điểm phù hợp vị trí lấy các chỉ số có đủ dữ liệu và hiện độ phủ trọng số. Bộ thẻ hiện chưa kết nối dữ liệu TTCN hoặc meta theo thời gian thực. [Garena Data Center](https://dc.fconline.garena.vn/)
 
 ## Kiến trúc và kiểm thử
 
@@ -95,13 +99,13 @@ npm run build
 
 | Giai đoạn | Trạng thái |
 | --- | --- |
-| Nền tảng | Layout React, API, migration, 14 sơ đồ và seed demo. |
+| Nền tảng | Layout React, API, migration, 14 sơ đồ, đội mẫu Garena VN và seed demo. |
 | Tính năng chính | Dashboard, kéo thả, dự bị, lưu đội, danh mục có bộ lọc và chiến thuật cho hai chế độ. |
 | Engine | Điểm vị trí, điểm đội hình, tối ưu có ràng buộc và phát hiện xung đột. |
 | AI và Lab | Coach rule-based và Lab A/B. Luồng nhận diện yêu cầu key để thử với dịch vụ thật. |
 | Phân tích | Nhật ký, nhập CSV/JSON, A/B theo nhóm và meta sơ đồ nhập thủ công. |
 | Hoàn thiện | JWT/Argon2, phân quyền, lưu phiên bản, cộng đồng, tài liệu chạy và cấu hình container. |
 
-Điểm hiện dùng chỉ số gốc của mùa thẻ. Mức cộng và cấp độ được lưu để đối chiếu. Cần nguồn hợp lệ để bổ sung công thức nâng cấp, danh mục cầu thủ và HLV thật, và meta cầu thủ hoặc chiến thuật. Chưa huấn luyện mô hình dự đoán tỷ lệ thắng. Bản full-stack cần host chạy Python và SQL Server để đưa lên Internet.
+Điểm hiện dùng chỉ số gốc của mùa thẻ. Mức cộng và cấp độ được lưu để đối chiếu. Cần nguồn hợp lệ để bổ sung công thức nâng cấp, mở rộng danh mục thẻ, thêm HLV thật và tích hợp meta cầu thủ hoặc chiến thuật. Chưa huấn luyện mô hình dự đoán tỷ lệ thắng. Bản full-stack cần host chạy Python và SQL Server để đưa lên Internet.
 
 Kiểm thử trong workspace đã chạy qua SQLite và một cơ sở SQL Server riêng cho QA. Đã kiểm tra kéo thả, lưu sau khi tải lại, Coach rule-based và giao diện desktop/mobile trên trình duyệt. Tệp Compose đã được kiểm tra cú pháp. Máy kiểm thử hiện chưa có Docker để chạy các image.

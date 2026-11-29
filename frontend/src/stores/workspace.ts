@@ -39,9 +39,9 @@ export const useWorkspace = create<Workspace>((set, get) => ({
   setTactics: (mode, value) => set((state) => state.tactics ? { tactics: { ...state.tactics, [mode]: value } } : {}),
   remember: (cards) => set((state) => ({ cards: { ...state.cards, ...cardIndex(cards) } })),
   hydrate: async () => {
-    const [catalog, demo, user, health] = await Promise.all([api<Catalog>('/catalog'), api<Squad & { cards: PlayerCard[] }>('/catalog/demo'),
+    const [catalog, starter, user, health] = await Promise.all([api<Catalog>('/catalog'), api<Squad & { cards: PlayerCard[] }>('/catalog/starter'),
       api<User | null>('/auth/me'), api<{ llm_configured: boolean }>('/health')]);
-    set({ catalog, cards: cardIndex(demo.cards), squad: core(demo), tactics: managerTactics(catalog), gameplay: catalog.gameplay[0].id,
+    set({ catalog, cards: cardIndex(starter.cards), squad: core(starter), tactics: managerTactics(catalog), gameplay: catalog.gameplay[0].id,
       user, llm: health.llm_configured });
     if (user) {
       const teams = await api<SavedSquad[]>('/squads');

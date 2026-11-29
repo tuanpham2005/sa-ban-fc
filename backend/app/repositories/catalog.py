@@ -34,6 +34,7 @@ def card_data(card: PlayerCard) -> dict:
         team_colors=[color.color_id for color in card.colors],
         status=card.status,
         source=card.source,
+        published_on=card.published_on,
     )
 
 

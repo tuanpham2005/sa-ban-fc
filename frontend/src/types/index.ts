@@ -4,8 +4,9 @@ export type DataStatus = 'demo' | 'verified' | 'unverified';
 export interface PlayerCard {
   id: number; player_id: number; name: string; nationality: string; nationality_code: string; club: string; club_id: string;
   season: string; ovr: number; salary: number; bp: number | null; height_cm: number; weight_kg: number; body: string;
-  foot: string; weak_foot: number; skill: number; positions: string[]; attack_work: number; defense_work: number;
-  stats: Record<string, number>; traits: string[]; team_colors: string[]; status: DataStatus; source: string;
+  foot: string; weak_foot: number; skill: number; positions: string[]; attack_work: number | null; defense_work: number | null;
+  stats: Partial<Record<string, number>>; traits: string[]; team_colors: string[]; status: DataStatus; source: string;
+  published_on: string | null;
 }
 
 export interface Slot { id: string; position: string; x: number; y: number }

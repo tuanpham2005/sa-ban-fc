@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 
 from app.api.auth import Db
 from app.engine.player_scoring import score_player
@@ -24,6 +24,20 @@ from app.schemas import Mode
 from app.services.analysis import fetch_presets, fetch_staff
 
 router = APIRouter(tags=['Catalog'])
+
+GARENA_STARTER = (
+    ('Trần Trung Kiên', '26VB'),
+    ('Đoàn Văn Hậu', '26VB'),
+    ('Bùi Hoàng Việt Anh', '26VB'),
+    ('Đỗ Duy Mạnh', '26VB'),
+    ('Park Ji Sung', 'IP'),
+    ('Nguyễn Hoàng Đức', '26VB'),
+    ('Nguyễn Quang Hải', '26VB'),
+    ('Nguyễn Hai Long', '26VB'),
+    ('Khuất Văn Khang', '26VB'),
+    ('Nguyễn Xuân Son', '26VB'),
+    ('Đỗ Hoàng Hên', '26VB'),
+)
 
 
 @router.get('/catalog')
@@ -101,7 +115,7 @@ def players(
         select(PlayerCard)
         .join(Player)
         .where(*conditions)
-        .order_by(PlayerCard.ovr.desc(), PlayerCard.id)
+        .order_by(case((PlayerCard.published_on.is_not(None), 0), else_=1), PlayerCard.ovr.desc(), PlayerCard.id)
         .offset((page - 1) * limit)
         .limit(limit)
     ).all()
@@ -156,4 +170,32 @@ def demo(db: Db):
         color_id=None,
         budget=None,
         cards=[card_data(card) for card in cards],
+    )
+
+
+@router.get('/catalog/starter')
+def starter(db: Db):
+    formation = formations_data(db)['3-4-3']
+    version = db.get(GameplayVersion, GAMEPLAY_ID)
+    names = [name for name, _ in GARENA_STARTER]
+    rows = db.scalars(
+        select(PlayerCard)
+        .join(Player)
+        .where(Player.name.in_(names), PlayerCard.status == 'verified', PlayerCard.published_on.is_not(None))
+    )
+    by_name_season = {(card.player.name, card.season_code): card_data(card) for card in rows}
+    cards = [by_name_season[key] for key in GARENA_STARTER if key in by_name_season]
+    if len(cards) != 11:
+        raise HTTPException(503, 'Danh mục cầu thủ chưa được nạp đầy đủ.')
+    return dict(
+        name='Đội mẫu · Thẻ Garena VN',
+        formation_id=formation['id'],
+        salary_cap=version.salary_cap,
+        color_id=None,
+        budget=None,
+        members=[
+            dict(slot=slot['id'], card_id=card['id'], upgrade=1, level=1, locked=False)
+            for slot, card in zip(formation['positions'], cards, strict=True)
+        ],
+        cards=cards,
     )

@@ -1,0 +1,1504 @@
+{
+  "countries": {
+    "ARG": "Argentina",
+    "BRA": "Brazil",
+    "CIV": "Bờ Biển Ngà",
+    "CMR": "Cameroon",
+    "DEU": "Đức",
+    "ENG": "Anh",
+    "ESP": "Tây Ban Nha",
+    "FRA": "Pháp",
+    "HRV": "Croatia",
+    "ITA": "Ý",
+    "NLD": "Hà Lan",
+    "PRT": "Bồ Đào Nha",
+    "SEN": "Senegal",
+    "URY": "Uruguay",
+    "VNM": "Việt Nam",
+    "KOR": "Hàn Quốc"
+  },
+  "clubs": {
+    "real-madrid": "Real Madrid",
+    "real-betis-balompie": "Real Betis Balompié",
+    "manchester-united": "Manchester United",
+    "arsenal": "Arsenal",
+    "chelsea": "Chelsea",
+    "manchester-city": "Manchester City",
+    "everton": "Everton",
+    "fc-bayern-munchen": "FC Bayern München",
+    "liverpool": "Liverpool",
+    "fc-barcelona": "FC Barcelona",
+    "al-nassr": "Al Nassr",
+    "inter-miami-cf": "Inter Miami CF",
+    "milano-fc": "Milano FC",
+    "source-club-unlisted": "Chưa rõ CLB trên thẻ"
+  },
+  "seasons": [
+    {
+      "code": "26UP",
+      "name": "26 Undroppable Players",
+      "published_on": "2026-11-02",
+      "cards": [
+        {
+          "player": {
+            "name": "Yan Diomande",
+            "nationality_code": "CIV",
+            "club_id": "real-madrid",
+            "height_cm": 181,
+            "weight_kg": 76,
+            "body": "Trung bình",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "RW",
+            "LW"
+          ],
+          "ovr": 125,
+          "salary": 33,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/diomande.png",
+          "stats": {
+            "acceleration": 132,
+            "speed": 131,
+            "dribbling": 131,
+            "ball_control": 123,
+            "crossing": 118,
+            "short_pass": 123,
+            "finishing": 124,
+            "long_shots": 122,
+            "positioning": 122,
+            "vision": 124,
+            "reactions": 127
+          }
+        },
+        {
+          "player": {
+            "name": "Antony",
+            "nationality_code": "BRA",
+            "club_id": "real-betis-balompie",
+            "height_cm": 172,
+            "weight_kg": 63,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 3,
+            "skill": 5
+          },
+          "positions": [
+            "RW",
+            "RM"
+          ],
+          "ovr": 122,
+          "salary": 31,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/antony.png",
+          "stats": {
+            "acceleration": 126,
+            "speed": 126,
+            "dribbling": 121,
+            "ball_control": 123,
+            "crossing": 123,
+            "short_pass": 122,
+            "finishing": 121,
+            "long_shots": 126,
+            "positioning": 122,
+            "vision": 124,
+            "reactions": 123
+          }
+        },
+        {
+          "player": {
+            "name": "Matheus Cunha",
+            "nationality_code": "BRA",
+            "club_id": "manchester-united",
+            "height_cm": 183,
+            "weight_kg": 76,
+            "body": "Nhỏ",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "LW",
+            "ST",
+            "CF"
+          ],
+          "ovr": 123,
+          "salary": 31,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/cunha.png",
+          "stats": {
+            "acceleration": 126,
+            "speed": 126,
+            "dribbling": 125,
+            "ball_control": 123,
+            "crossing": 113,
+            "short_pass": 120,
+            "finishing": 124,
+            "long_shots": 126,
+            "positioning": 125,
+            "vision": 123,
+            "reactions": 125
+          }
+        },
+        {
+          "player": {
+            "name": "Vinícius Júnior",
+            "nationality_code": "BRA",
+            "club_id": "real-madrid",
+            "height_cm": 176,
+            "weight_kg": 73,
+            "body": "Nhỏ",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 5
+          },
+          "positions": [
+            "LW",
+            "ST"
+          ],
+          "ovr": 125,
+          "salary": 33,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/vini.png",
+          "stats": {
+            "acceleration": 132,
+            "speed": 132,
+            "dribbling": 130,
+            "ball_control": 122,
+            "crossing": 119,
+            "short_pass": 117,
+            "finishing": 126,
+            "long_shots": 124,
+            "positioning": 130,
+            "vision": 123,
+            "reactions": 129
+          }
+        },
+        {
+          "player": {
+            "name": "Bernardo Silva",
+            "nationality_code": "PRT",
+            "club_id": "real-madrid",
+            "height_cm": 173,
+            "weight_kg": 65,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 3,
+            "skill": 4
+          },
+          "positions": [
+            "CAM",
+            "CM",
+            "RW"
+          ],
+          "ovr": 123,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/silva.png",
+          "stats": {
+            "acceleration": 120,
+            "speed": 119,
+            "dribbling": 124,
+            "ball_control": 129,
+            "short_pass": 127,
+            "finishing": 106,
+            "long_pass": 123,
+            "long_shots": 112,
+            "positioning": 124,
+            "vision": 125,
+            "reactions": 124
+          }
+        },
+        {
+          "player": {
+            "name": "Bukayo Saka",
+            "nationality_code": "ENG",
+            "club_id": "arsenal",
+            "height_cm": 178,
+            "weight_kg": 65,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "RW"
+          ],
+          "ovr": 124,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/saka.png",
+          "stats": {
+            "acceleration": 128,
+            "speed": 127,
+            "dribbling": 126,
+            "ball_control": 121,
+            "crossing": 128,
+            "short_pass": 124,
+            "finishing": 122,
+            "long_shots": 116,
+            "positioning": 124,
+            "vision": 126,
+            "reactions": 124
+          }
+        },
+        {
+          "player": {
+            "name": "Morgan Rogers",
+            "nationality_code": "ENG",
+            "club_id": "chelsea",
+            "height_cm": 187,
+            "weight_kg": 80,
+            "body": "Trung bình",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "CAM",
+            "LW"
+          ],
+          "ovr": 123,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/rogers.png",
+          "stats": {
+            "acceleration": 122,
+            "speed": 122,
+            "dribbling": 126,
+            "ball_control": 124,
+            "crossing": 117,
+            "short_pass": 120,
+            "finishing": 122,
+            "long_shots": 126,
+            "positioning": 124,
+            "vision": 126,
+            "reactions": 123
+          }
+        },
+        {
+          "player": {
+            "name": "Iliman Ndiaye",
+            "nationality_code": "SEN",
+            "club_id": "manchester-city",
+            "height_cm": 180,
+            "weight_kg": 70,
+            "body": "Nhỏ",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "RW",
+            "LW"
+          ],
+          "ovr": 122,
+          "salary": 31,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/ndiaye.png",
+          "stats": {
+            "acceleration": 127,
+            "speed": 127,
+            "dribbling": 127,
+            "ball_control": 112,
+            "crossing": 122,
+            "short_pass": 121,
+            "finishing": 117,
+            "long_shots": 120,
+            "positioning": 119,
+            "vision": 124,
+            "reactions": 123
+          }
+        },
+        {
+          "player": {
+            "name": "Bryan Mbeumo",
+            "nationality_code": "CMR",
+            "club_id": "manchester-united",
+            "height_cm": 171,
+            "weight_kg": 75,
+            "body": "To",
+            "foot": "left",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "RW",
+            "CF",
+            "ST"
+          ],
+          "ovr": 123,
+          "salary": 31,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/mbeumo.png",
+          "stats": {
+            "acceleration": 127,
+            "speed": 126,
+            "dribbling": 125,
+            "ball_control": 123,
+            "crossing": 126,
+            "short_pass": 118,
+            "finishing": 125,
+            "long_shots": 117,
+            "positioning": 125,
+            "vision": 124,
+            "reactions": 123
+          }
+        },
+        {
+          "player": {
+            "name": "Marc Guéhi",
+            "nationality_code": "ENG",
+            "club_id": "manchester-city",
+            "height_cm": 182,
+            "weight_kg": 80,
+            "body": "Trung bình",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 3
+          },
+          "positions": [
+            "CB"
+          ],
+          "ovr": 124,
+          "salary": 31,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/guehi.png",
+          "stats": {
+            "strength": 124,
+            "speed": 123,
+            "ball_control": 123,
+            "marking": 125,
+            "tackle": 127,
+            "short_pass": 127,
+            "heading": 124,
+            "interceptions": 126,
+            "reactions": 124
+          }
+        },
+        {
+          "player": {
+            "name": "James Garner",
+            "nationality_code": "ENG",
+            "club_id": "everton",
+            "height_cm": 182,
+            "weight_kg": 80,
+            "body": "Nhỏ",
+            "foot": "right",
+            "weak_foot": 3,
+            "skill": 3
+          },
+          "positions": [
+            "CDM"
+          ],
+          "ovr": 123,
+          "salary": 31,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/garner.png",
+          "stats": {
+            "strength": 109,
+            "stamina": 128,
+            "ball_control": 123,
+            "marking": 121,
+            "tackle": 126,
+            "short_pass": 126,
+            "long_pass": 124,
+            "interceptions": 125,
+            "vision": 124,
+            "reactions": 123
+          }
+        },
+        {
+          "player": {
+            "name": "Elliot Anderson",
+            "nationality_code": "ENG",
+            "club_id": "manchester-city",
+            "height_cm": 179,
+            "weight_kg": 69,
+            "body": "Trung bình",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 3
+          },
+          "positions": [
+            "CDM",
+            "CM"
+          ],
+          "ovr": 124,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/anderson.png",
+          "stats": {
+            "strength": 118,
+            "stamina": 126,
+            "ball_control": 126,
+            "marking": 122,
+            "tackle": 125,
+            "short_pass": 127,
+            "long_pass": 127,
+            "interceptions": 119,
+            "vision": 123,
+            "reactions": 125
+          }
+        }
+      ]
+    },
+    {
+      "code": "ICON-TM",
+      "name": "ICON The Moment",
+      "published_on": "2026-11-03",
+      "cards": [
+        {
+          "player": {
+            "name": "Sergio Agüero",
+            "nationality_code": "ARG",
+            "club_id": "source-club-unlisted",
+            "height_cm": 175,
+            "weight_kg": 75,
+            "body": "To (Special)",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "ST"
+          ],
+          "ovr": 124,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/AGUERO-1.png",
+          "stats": {
+            "strength": 118,
+            "acceleration": 125,
+            "speed": 124,
+            "dribbling": 127,
+            "ball_control": 122,
+            "short_pass": 116,
+            "finishing": 129,
+            "shot_power": 129,
+            "heading": 114,
+            "long_shots": 129,
+            "positioning": 129
+          }
+        },
+        {
+          "player": {
+            "name": "Raphaël Varane",
+            "nationality_code": "FRA",
+            "club_id": "source-club-unlisted",
+            "height_cm": 191,
+            "weight_kg": 81,
+            "body": "Nhỏ (Special)",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 2
+          },
+          "positions": [
+            "CB"
+          ],
+          "ovr": 122,
+          "salary": 30,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/VARANE-1.png",
+          "stats": {
+            "strength": 122,
+            "speed": 125,
+            "ball_control": 112,
+            "marking": 123,
+            "tackle": 124,
+            "short_pass": 120,
+            "heading": 127,
+            "interceptions": 122,
+            "reactions": 120
+          }
+        },
+        {
+          "player": {
+            "name": "Pepe",
+            "nationality_code": "PRT",
+            "club_id": "source-club-unlisted",
+            "height_cm": 188,
+            "weight_kg": 81,
+            "body": "Nhỏ",
+            "foot": "right",
+            "weak_foot": 3,
+            "skill": 2
+          },
+          "positions": [
+            "CB"
+          ],
+          "ovr": 122,
+          "salary": 30,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/PEPE-1.png",
+          "stats": {
+            "strength": 121,
+            "speed": 122,
+            "ball_control": 109,
+            "marking": 122,
+            "tackle": 125,
+            "short_pass": 116,
+            "heading": 126,
+            "interceptions": 124,
+            "reactions": 121
+          }
+        },
+        {
+          "player": {
+            "name": "Karl-Heinz Rummenigge",
+            "nationality_code": "DEU",
+            "club_id": "source-club-unlisted",
+            "height_cm": 182,
+            "weight_kg": 79,
+            "body": "Trung bình",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "RW",
+            "ST"
+          ],
+          "ovr": 126,
+          "salary": 33,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/RUMMEN-1.png",
+          "stats": {
+            "strength": 117,
+            "acceleration": 130,
+            "speed": 130,
+            "dribbling": 127,
+            "ball_control": 126,
+            "short_pass": 116,
+            "finishing": 130,
+            "shot_power": 128,
+            "heading": 128,
+            "long_shots": 128,
+            "positioning": 128
+          }
+        },
+        {
+          "player": {
+            "name": "Mario Kempes",
+            "nationality_code": "ARG",
+            "club_id": "source-club-unlisted",
+            "height_cm": 182,
+            "weight_kg": 76,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 4,
+            "skill": 3
+          },
+          "positions": [
+            "CF",
+            "ST"
+          ],
+          "ovr": 123,
+          "salary": 31,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/KEMPES-1.png",
+          "stats": {
+            "strength": 115,
+            "acceleration": 127,
+            "speed": 127,
+            "dribbling": 121,
+            "ball_control": 121,
+            "short_pass": 121,
+            "finishing": 127,
+            "shot_power": 126,
+            "heading": 123,
+            "long_shots": 124,
+            "positioning": 125
+          }
+        },
+        {
+          "player": {
+            "name": "Roberto Rivelino",
+            "nationality_code": "BRA",
+            "club_id": "source-club-unlisted",
+            "height_cm": 173,
+            "weight_kg": 73,
+            "body": "Trung bình",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 5
+          },
+          "positions": [
+            "CAM",
+            "LW"
+          ],
+          "ovr": 124,
+          "salary": 31,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/RIVELINO-1.png",
+          "stats": {
+            "acceleration": 128,
+            "speed": 124,
+            "dribbling": 132,
+            "ball_control": 124,
+            "short_pass": 122,
+            "finishing": 118,
+            "long_pass": 126,
+            "long_shots": 125,
+            "positioning": 120,
+            "vision": 125,
+            "reactions": 127
+          }
+        },
+        {
+          "player": {
+            "name": "Paolo Rossi",
+            "nationality_code": "ITA",
+            "club_id": "source-club-unlisted",
+            "height_cm": 177,
+            "weight_kg": 67,
+            "body": "Nhỏ",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "ST"
+          ],
+          "ovr": 123,
+          "salary": 31,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/ROSSI-1.png",
+          "stats": {
+            "strength": 114,
+            "acceleration": 124,
+            "speed": 123,
+            "dribbling": 123,
+            "ball_control": 121,
+            "short_pass": 113,
+            "finishing": 128,
+            "shot_power": 125,
+            "heading": 128,
+            "long_shots": 123,
+            "positioning": 126
+          }
+        },
+        {
+          "player": {
+            "name": "Geoff Hurst",
+            "nationality_code": "ENG",
+            "club_id": "source-club-unlisted",
+            "height_cm": 182,
+            "weight_kg": 80,
+            "body": "Trung bình",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 3
+          },
+          "positions": [
+            "ST"
+          ],
+          "ovr": 122,
+          "salary": 30,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/11/HURST-1.png",
+          "stats": {
+            "strength": 119,
+            "acceleration": 119,
+            "speed": 117,
+            "dribbling": 114,
+            "ball_control": 119,
+            "short_pass": 114,
+            "finishing": 129,
+            "shot_power": 125,
+            "heading": 126,
+            "long_shots": 119,
+            "positioning": 128
+          }
+        }
+      ]
+    },
+    {
+      "code": "26TOTS",
+      "name": "26 Team Of The Season",
+      "published_on": "2026-06-29",
+      "cards": [
+        {
+          "player": {
+            "name": "Kylian Mbappé",
+            "nationality_code": "FRA",
+            "club_id": "real-madrid",
+            "height_cm": 182,
+            "weight_kg": 81,
+            "body": "Trung bình (Special)",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 5
+          },
+          "positions": [
+            "ST"
+          ],
+          "ovr": 126,
+          "salary": 33,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-4_1200x1200.png",
+          "stats": {
+            "acceleration": 134,
+            "speed": 133,
+            "dribbling": 128,
+            "ball_control": 124,
+            "short_pass": 121,
+            "finishing": 133,
+            "shot_power": 128,
+            "heading": 106,
+            "long_shots": 129,
+            "positioning": 130,
+            "reactions": 129
+          }
+        },
+        {
+          "player": {
+            "name": "Joshua Kimmich",
+            "nationality_code": "DEU",
+            "club_id": "fc-bayern-munchen",
+            "height_cm": 177,
+            "weight_kg": 75,
+            "body": "Trung bình",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 3
+          },
+          "positions": [
+            "CDM"
+          ],
+          "ovr": 123,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-1_1200x1200.png",
+          "stats": {
+            "strength": 113,
+            "stamina": 124,
+            "ball_control": 124,
+            "marking": 119,
+            "tackle": 125,
+            "short_pass": 128,
+            "long_pass": 128,
+            "interceptions": 120,
+            "vision": 127,
+            "reactions": 121
+          }
+        },
+        {
+          "player": {
+            "name": "Virgil van Dijk",
+            "nationality_code": "NLD",
+            "club_id": "liverpool",
+            "height_cm": 195,
+            "weight_kg": 92,
+            "body": "Trung bình (Special)",
+            "foot": "right",
+            "weak_foot": 3,
+            "skill": 3
+          },
+          "positions": [
+            "CB"
+          ],
+          "ovr": 123,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-3_1200x1200.png",
+          "stats": {
+            "strength": 127,
+            "speed": 124,
+            "ball_control": 113,
+            "marking": 124,
+            "tackle": 126,
+            "short_pass": 121,
+            "heading": 127,
+            "interceptions": 123,
+            "reactions": 118
+          }
+        },
+        {
+          "player": {
+            "name": "Federico Valverde",
+            "nationality_code": "URY",
+            "club_id": "real-madrid",
+            "height_cm": 182,
+            "weight_kg": 78,
+            "body": "Nhỏ (Special)",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "RM",
+            "RB",
+            "CM"
+          ],
+          "ovr": 123,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-5_1200x1200.png",
+          "stats": {
+            "stamina": 129,
+            "dribbling": 123,
+            "ball_control": 123,
+            "tackle": 124,
+            "short_pass": 126,
+            "finishing": 110,
+            "long_pass": 126,
+            "long_shots": 128,
+            "interceptions": 121,
+            "positioning": 124,
+            "vision": 121,
+            "reactions": 123
+          }
+        },
+        {
+          "player": {
+            "name": "Lamine Yamal",
+            "nationality_code": "ESP",
+            "club_id": "fc-barcelona",
+            "height_cm": 180,
+            "weight_kg": 72,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 3,
+            "skill": 5
+          },
+          "positions": [
+            "RW"
+          ],
+          "ovr": 126,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-6_1200x1200.png",
+          "stats": {
+            "acceleration": 132,
+            "speed": 126,
+            "dribbling": 133,
+            "ball_control": 123,
+            "crossing": 126,
+            "short_pass": 125,
+            "finishing": 119,
+            "long_shots": 129,
+            "positioning": 126,
+            "vision": 129,
+            "reactions": 128
+          }
+        },
+        {
+          "player": {
+            "name": "Michael Olise",
+            "nationality_code": "FRA",
+            "club_id": "fc-bayern-munchen",
+            "height_cm": 180,
+            "weight_kg": 78,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 4,
+            "skill": 5
+          },
+          "positions": [
+            "RW"
+          ],
+          "ovr": 126,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-7_1200x1200.png",
+          "stats": {
+            "acceleration": 130,
+            "speed": 128,
+            "dribbling": 131,
+            "ball_control": 123,
+            "crossing": 129,
+            "short_pass": 124,
+            "finishing": 126,
+            "long_shots": 127,
+            "positioning": 123,
+            "vision": 128,
+            "reactions": 125
+          }
+        },
+        {
+          "player": {
+            "name": "Cristiano Ronaldo",
+            "nationality_code": "PRT",
+            "club_id": "al-nassr",
+            "height_cm": 187,
+            "weight_kg": 85,
+            "body": "Trung bình (Special)",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "ST"
+          ],
+          "ovr": 123,
+          "salary": 33,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-8_1200x1200.png",
+          "stats": {
+            "strength": 116,
+            "acceleration": 121,
+            "speed": 121,
+            "dribbling": 119,
+            "ball_control": 119,
+            "short_pass": 113,
+            "finishing": 128,
+            "shot_power": 126,
+            "heading": 124,
+            "long_shots": 125,
+            "positioning": 128
+          }
+        },
+        {
+          "player": {
+            "name": "Bruno Fernandes",
+            "nationality_code": "PRT",
+            "club_id": "manchester-united",
+            "height_cm": 179,
+            "weight_kg": 69,
+            "body": "Nhỏ (Special)",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "CAM",
+            "CM"
+          ],
+          "ovr": 125,
+          "salary": 33,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-9_1200x1200.png",
+          "stats": {
+            "acceleration": 118,
+            "speed": 119,
+            "dribbling": 120,
+            "ball_control": 126,
+            "short_pass": 127,
+            "finishing": 121,
+            "long_pass": 129,
+            "long_shots": 126,
+            "positioning": 126,
+            "vision": 132,
+            "reactions": 126
+          }
+        },
+        {
+          "player": {
+            "name": "Lionel Messi",
+            "nationality_code": "ARG",
+            "club_id": "inter-miami-cf",
+            "height_cm": 169,
+            "weight_kg": 67,
+            "body": "Nhỏ (Special)",
+            "foot": "left",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "CF",
+            "RW",
+            "CAM"
+          ],
+          "ovr": 123,
+          "salary": 33,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-10_1200x1200.png",
+          "stats": {
+            "acceleration": 119,
+            "speed": 118,
+            "dribbling": 126,
+            "ball_control": 125,
+            "short_pass": 121,
+            "finishing": 127,
+            "shot_power": 124,
+            "heading": 108,
+            "long_shots": 126,
+            "positioning": 125,
+            "vision": 119,
+            "reactions": 123
+          }
+        },
+        {
+          "player": {
+            "name": "Luka Modrić",
+            "nationality_code": "HRV",
+            "club_id": "milano-fc",
+            "height_cm": 172,
+            "weight_kg": 66,
+            "body": "Nhỏ",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "CM"
+          ],
+          "ovr": 124,
+          "salary": 32,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/06/26TOTS_SOICHISO_2-11_1200x1200.png",
+          "stats": {
+            "stamina": 122,
+            "dribbling": 127,
+            "ball_control": 127,
+            "tackle": 109,
+            "short_pass": 129,
+            "finishing": 102,
+            "long_pass": 131,
+            "long_shots": 123,
+            "interceptions": 119,
+            "positioning": 119,
+            "vision": 127,
+            "reactions": 121
+          }
+        }
+      ]
+    },
+    {
+      "code": "26VB",
+      "name": "26 Vietnam Best",
+      "published_on": "2026-08-01",
+      "cards": [
+        {
+          "player": {
+            "name": "Trần Trung Kiên",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 191,
+            "weight_kg": 78,
+            "body": "Trung bình",
+            "foot": "right",
+            "weak_foot": 3,
+            "skill": 1
+          },
+          "positions": [
+            "GK"
+          ],
+          "ovr": 116,
+          "salary": 25,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/trung-kiennnn.png",
+          "stats": {
+            "gk_diving": 117,
+            "gk_handling": 116,
+            "gk_kicking": 108,
+            "gk_positioning": 118,
+            "gk_reflexes": 119,
+            "reactions": 117
+          },
+          "traits": [
+            "Phản ứng nhanh GK"
+          ]
+        },
+        {
+          "player": {
+            "name": "Đỗ Hoàng Hên",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 181,
+            "weight_kg": 74,
+            "body": "To",
+            "foot": "left",
+            "weak_foot": 3,
+            "skill": 4
+          },
+          "positions": [
+            "RW",
+            "LW"
+          ],
+          "ovr": 118,
+          "salary": 29,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/hoang-hennn.png",
+          "stats": {
+            "acceleration": 115,
+            "speed": 115,
+            "dribbling": 122,
+            "ball_control": 119,
+            "crossing": 121,
+            "short_pass": 120,
+            "finishing": 115,
+            "long_shots": 117,
+            "positioning": 121,
+            "vision": 120,
+            "reactions": 118
+          },
+          "traits": [
+            "Ảo thuật gia"
+          ]
+        },
+        {
+          "player": {
+            "name": "Nguyễn Hai Long",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 178,
+            "weight_kg": 74,
+            "body": "Trung bình",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 3
+          },
+          "positions": [
+            "RW",
+            "RM",
+            "CAM"
+          ],
+          "ovr": 116,
+          "salary": 28,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/nguyen-hai-long.png",
+          "stats": {
+            "acceleration": 119,
+            "speed": 120,
+            "dribbling": 119,
+            "ball_control": 115,
+            "crossing": 114,
+            "short_pass": 113,
+            "finishing": 111,
+            "long_shots": 115,
+            "positioning": 121,
+            "vision": 112,
+            "reactions": 119
+          },
+          "traits": [
+            "Ảo thuật gia"
+          ]
+        },
+        {
+          "player": {
+            "name": "Nguyễn Hoàng Đức",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 184,
+            "weight_kg": 74,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "CM",
+            "CAM"
+          ],
+          "ovr": 118,
+          "salary": 28,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/hoang-ducc.png",
+          "stats": {
+            "stamina": 118,
+            "dribbling": 120,
+            "ball_control": 119,
+            "tackle": 114,
+            "short_pass": 121,
+            "finishing": 111,
+            "long_pass": 121,
+            "long_shots": 119,
+            "interceptions": 112,
+            "positioning": 116,
+            "vision": 119,
+            "reactions": 116
+          }
+        },
+        {
+          "player": {
+            "name": "Lê Huỳnh Đức",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 178,
+            "weight_kg": 75,
+            "body": "To",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "ST"
+          ],
+          "ovr": 117,
+          "salary": 28,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/huynh-ducc.png",
+          "stats": {
+            "strength": 110,
+            "acceleration": 118,
+            "speed": 118,
+            "dribbling": 117,
+            "ball_control": 116,
+            "short_pass": 100,
+            "finishing": 122,
+            "shot_power": 118,
+            "heading": 120,
+            "long_shots": 116,
+            "positioning": 122
+          }
+        },
+        {
+          "player": {
+            "name": "Nguyễn Quang Hải",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 169,
+            "weight_kg": 63,
+            "body": "Trung bình",
+            "foot": "left",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "CAM",
+            "RW",
+            "CM"
+          ],
+          "ovr": 117,
+          "salary": 28,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/quang-haiii.png",
+          "stats": {
+            "acceleration": 119,
+            "speed": 118,
+            "dribbling": 119,
+            "ball_control": 117,
+            "short_pass": 118,
+            "finishing": 110,
+            "long_pass": 115,
+            "long_shots": 117,
+            "positioning": 116,
+            "vision": 121,
+            "reactions": 117
+          }
+        },
+        {
+          "player": {
+            "name": "Nguyễn Đình Bắc",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 180,
+            "weight_kg": 73,
+            "body": "Trung bình",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "CF",
+            "ST",
+            "LW"
+          ],
+          "ovr": 117,
+          "salary": 28,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/dinh-baccc.png",
+          "stats": {
+            "acceleration": 116,
+            "speed": 116,
+            "dribbling": 121,
+            "ball_control": 119,
+            "short_pass": 117,
+            "finishing": 113,
+            "shot_power": 119,
+            "heading": 109,
+            "long_shots": 115,
+            "positioning": 119,
+            "vision": 114,
+            "reactions": 117
+          }
+        },
+        {
+          "player": {
+            "name": "Khuất Văn Khang",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 172,
+            "weight_kg": 65,
+            "body": "To",
+            "foot": "left",
+            "weak_foot": 3,
+            "skill": 3
+          },
+          "positions": [
+            "LW"
+          ],
+          "ovr": 116,
+          "salary": 28,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/khuat-van-khang.png",
+          "stats": {
+            "acceleration": 120,
+            "speed": 120,
+            "dribbling": 120,
+            "ball_control": 116,
+            "crossing": 120,
+            "short_pass": 113,
+            "finishing": 109,
+            "long_shots": 117,
+            "positioning": 117,
+            "vision": 117,
+            "reactions": 116
+          }
+        },
+        {
+          "player": {
+            "name": "Nguyễn Xuân Son",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 183,
+            "weight_kg": 95,
+            "body": "To",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 3
+          },
+          "positions": [
+            "ST"
+          ],
+          "ovr": 116,
+          "salary": 27,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/xuan-sonnn.png",
+          "stats": {
+            "strength": 118,
+            "acceleration": 117,
+            "speed": 118,
+            "dribbling": 111,
+            "ball_control": 111,
+            "short_pass": 104,
+            "finishing": 121,
+            "shot_power": 119,
+            "heading": 118,
+            "long_shots": 109,
+            "positioning": 120
+          }
+        },
+        {
+          "player": {
+            "name": "Bùi Hoàng Việt Anh",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 186,
+            "weight_kg": 77,
+            "body": "Trung bình",
+            "foot": "right",
+            "weak_foot": 3,
+            "skill": 3
+          },
+          "positions": [
+            "CB"
+          ],
+          "ovr": 114,
+          "salary": 26,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/viet-anhh.png",
+          "stats": {
+            "strength": 116,
+            "speed": 112,
+            "ball_control": 98,
+            "marking": 118,
+            "tackle": 117,
+            "short_pass": 106,
+            "heading": 116,
+            "interceptions": 114,
+            "reactions": 111
+          }
+        },
+        {
+          "player": {
+            "name": "Đỗ Duy Mạnh",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 180,
+            "weight_kg": 70,
+            "body": "Trung bình",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 3
+          },
+          "positions": [
+            "CB"
+          ],
+          "ovr": 114,
+          "salary": 26,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/duy-manh.png",
+          "stats": {
+            "strength": 112,
+            "speed": 113,
+            "ball_control": 106,
+            "marking": 117,
+            "tackle": 116,
+            "short_pass": 111,
+            "heading": 116,
+            "interceptions": 114,
+            "reactions": 114
+          }
+        },
+        {
+          "player": {
+            "name": "Đoàn Văn Hậu",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 185,
+            "weight_kg": 70,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 3,
+            "skill": 3
+          },
+          "positions": [
+            "CB"
+          ],
+          "ovr": 113,
+          "salary": 25,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/van-hau.png",
+          "stats": {
+            "strength": 109,
+            "speed": 113,
+            "ball_control": 111,
+            "marking": 113,
+            "tackle": 113,
+            "short_pass": 109,
+            "heading": 117,
+            "interceptions": 113,
+            "reactions": 114
+          }
+        }
+      ]
+    },
+    {
+      "code": "IP",
+      "name": "Infinite Prime",
+      "published_on": "2026-08-02",
+      "cards": [
+        {
+          "player": {
+            "name": "Roberto Carlos",
+            "nationality_code": "BRA",
+            "club_id": "source-club-unlisted",
+            "height_cm": 168,
+            "weight_kg": 70,
+            "body": "To (Special)",
+            "foot": "left",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "LB"
+          ],
+          "ovr": 135,
+          "salary": 36,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/IF_AlbumSoiChiSoIP_RCarlos_3_1200x1200.jpg",
+          "stats": {
+            "stamina": 142,
+            "acceleration": 141,
+            "speed": 140,
+            "ball_control": 132,
+            "marking": 132,
+            "tackle": 136,
+            "crossing": 138,
+            "short_pass": 128,
+            "heading": 136,
+            "interceptions": 135,
+            "reactions": 135
+          }
+        },
+        {
+          "player": {
+            "name": "Park Ji Sung",
+            "nationality_code": "KOR",
+            "club_id": "source-club-unlisted",
+            "height_cm": 178,
+            "weight_kg": 73,
+            "body": "Trung bình",
+            "foot": "both",
+            "weak_foot": 5,
+            "skill": 4
+          },
+          "positions": [
+            "LM",
+            "RM",
+            "CM"
+          ],
+          "ovr": 130,
+          "salary": 33,
+          "source": "https://fconline.garena.vn/wp-content/uploads/2026/08/IF_AlbumSoiChiSoIP_PJiSung_3_1200x1200.jpg",
+          "stats": {
+            "stamina": 139,
+            "acceleration": 133,
+            "speed": 133,
+            "dribbling": 132,
+            "ball_control": 131,
+            "crossing": 123,
+            "short_pass": 132,
+            "finishing": 128,
+            "long_pass": 123,
+            "positioning": 138,
+            "vision": 129,
+            "reactions": 131
+          }
+        }
+      ]
+    }
+  ]
+}

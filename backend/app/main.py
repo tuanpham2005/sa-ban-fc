@@ -20,7 +20,7 @@ BACKEND = Path(__file__).resolve().parents[1]
 
 def upgrade_db(engine):
     configuration = Config(str(BACKEND / 'alembic.ini'))
-    with engine.begin() as connection:
+    with engine.connect() as connection:
         configuration.attributes['connection'] = connection
         command.upgrade(configuration, 'head')
 

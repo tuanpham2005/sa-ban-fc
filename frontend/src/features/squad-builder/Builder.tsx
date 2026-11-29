@@ -9,7 +9,7 @@ import { useAnalysis, useApi } from '../../hooks/useApi';
 import { api, message, upload } from '../../services/api';
 import { usePreferences, useWorkspace } from '../../stores/workspace';
 import type { Optimization, PageResult, PlayerCard, VisibleCard } from '../../types';
-import { downloadJson, fitLabels, initials, shortBp, statusLabels, value } from '../../utils/format';
+import { downloadJson, fitLabels, footLabels, initials, shortBp, statusLabels, value } from '../../utils/format';
 import { Options } from '../ai-coach/Options';
 
 export default function Builder() {
@@ -28,6 +28,7 @@ export default function Builder() {
   const [selected, setSelected] = useState('gk');
   const [query, setQuery] = useState('');
   const [position, setPosition] = useState('');
+  const [source, setSource] = useState('');
   const [working, setWorking] = useState('');
   const [optimizeAll, setOptimizeAll] = useState(false);
   const [requireColor, setRequireColor] = useState(false);
@@ -37,7 +38,7 @@ export default function Builder() {
   const [recognized, setRecognized] = useState<VisibleCard[]>([]);
   const [visionError, setVisionError] = useState('');
   const analysis = useAnalysis(mode);
-  const pool = useApi<PageResult<PlayerCard>>(`/players?limit=12&q=${encodeURIComponent(query)}&position=${encodeURIComponent(position)}`);
+  const pool = useApi<PageResult<PlayerCard>>(`/players?limit=12&q=${encodeURIComponent(query)}&position=${encodeURIComponent(position)}&status=${encodeURIComponent(source)}`);
   const fingerprint = JSON.stringify({ squad, mode, gameplay, tactic: tactics[mode] });
   const member = squad.members.find((item) => item.slot === selected);
   const current = member ? cards[member.card_id] : undefined;
@@ -68,7 +69,7 @@ export default function Builder() {
     setWorking('optimize');
     try {
       const all = optimizeAll ? (await api<PageResult<PlayerCard>>('/players?limit=32')).items : undefined;
-      const poolIds = all ? [...new Set([...squad.members.filter((item) => item.locked).map((item) => item.card_id), ...all.map((card) => card.id)])].slice(0, 32) : undefined;
+      const poolIds = all ? [...new Set([...squad.members.map((item) => item.card_id), ...all.map((card) => card.id)])].slice(0, 32) : undefined;
       const data = await api<Optimization>('/optimizer', { method: 'POST', body: { mode, squad, tactics: tactics[mode], gameplay_id: gameplay,
         require_team_color: requireColor && Boolean(squad.color_id), ...(poolIds && { pool: poolIds }) } });
       setResult({ key: fingerprint, data });
@@ -114,7 +115,8 @@ export default function Builder() {
         </Panel>
         <div className="stack builder-side"><Panel><div className="panel-heading"><div><h2>Vị trí {slot?.position || `dự bị ${selected.slice(-1)}`}</h2>
           <p>{current ? fitLabels[score?.fit ?? ''] || statusLabels[current.status] : 'Chọn thẻ trong danh sách bên dưới'}</p></div>{score?.score != null && <span className="badge">{value(score.score)}/100</span>}</div>
-          {current && member && <div className="stack"><div className="selected-player"><span className="avatar">{initials(current.name)}</span><div><b>{current.name}</b><p>{current.season} · {current.positions.join('/')} · Chân {current.foot === 'left' ? 'trái' : 'phải'}</p></div></div>
+          {current && member && <div className="stack"><div className="selected-player"><span className="avatar">{initials(current.name)}</span><div><b>{current.name}</b><p>{current.season} · {current.positions.join('/')} · {footLabels[current.foot] ?? '—'}</p></div></div>
+            {score != null && score.coverage < 100 && <p className="micro">Có dữ liệu cho {score.coverage}% trọng số của vị trí này.</p>}
             <div className="form-pair"><Field label="Mức cộng"><input type="number" min={1} max={13} value={member.upgrade} onChange={(event) => {
               const next = event.target.valueAsNumber; if (next >= 1 && next <= 13) editMember({ upgrade: next });
             }} /></Field><Field label="Cấp độ"><input type="number" min={1} max={30} value={member.level} onChange={(event) => {
@@ -127,6 +129,7 @@ export default function Builder() {
           <Panel><div className="panel-heading"><div><h2>Chọn cầu thủ</h2><p>Danh mục thẻ có ghi nguồn dữ liệu.</p></div></div>
             <div className="player-filter"><label className="inline-search"><Search size={17} /><input aria-label="Lọc cầu thủ" value={query} maxLength={100} onChange={(event) => setQuery(event.target.value)} placeholder="Tên cầu thủ" /></label>
               <select aria-label="Vị trí tự nhiên" value={position} onChange={(event) => setPosition(event.target.value)}><option value="">Mọi vị trí</option>{Object.keys(catalog.roles).map((item) => <option key={item}>{item}</option>)}</select></div>
+            <Field label="Nguồn thẻ"><select value={source} onChange={(event) => setSource(event.target.value)}><option value="">Mọi nguồn</option><option value="verified">Đã xác minh</option><option value="demo">Demo</option></select></Field>
             {pool.loading ? <Skeleton /> : pool.error ? <ErrorNotice error={pool.error} /> : pool.data?.items.length ? <div className="player-pool">{pool.data.items.map((card) => <PoolCard key={card.id} card={card} onPlace={() => place(card, selected)} />)}</div>
               : <Empty title="Không có cầu thủ khớp">Thử bỏ bộ lọc vị trí hoặc đổi tên tìm kiếm.</Empty>}
           </Panel></div>

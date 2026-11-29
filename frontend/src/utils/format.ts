@@ -3,6 +3,7 @@ import type { Mode } from '../types';
 export const modeLabels: Record<Mode, string> = { manager: 'GLXH', manual: '1vs1' };
 export const statusLabels = { demo: 'Dữ liệu demo', unverified: 'Chưa xác minh', verified: 'Đã xác minh', empty: 'Chưa có dữ liệu' };
 export const fitLabels: Record<string, string> = { primary: 'Đúng vị trí', secondary: 'Vị trí phụ', adjacent: 'Vị trí gần', mismatch: 'Lệch vị trí', incompatible: 'Không phù hợp' };
+export const footLabels: Record<string, string> = { left: 'Trái', right: 'Phải', both: 'Hai chân 5/5' };
 export const componentLabels: Record<string, string> = {
   player_quality: 'Chất lượng cầu thủ', tactical_compatibility: 'Tương thích chiến thuật', team_balance: 'Cân bằng đội hình',
   player_synergy: 'Phối hợp tuyến', meta_compatibility: 'Tương thích meta', team_color: 'Team Color',

@@ -1,7 +1,7 @@
 import { SkillRadar } from '../../components/Charts';
 import { Panel } from '../../components/ui';
 import type { Catalog, PlayerCard } from '../../types';
-import { shortBp, statusLabels, value } from '../../utils/format';
+import { day, footLabels, shortBp, statusLabels, value } from '../../utils/format';
 
 const groups = [
   ['Tốc độ', 'speed', 'acceleration'], ['Tấn công', 'finishing', 'shot_power', 'long_shots', 'positioning', 'heading'],
@@ -23,16 +23,17 @@ export function PlayerRadar({ cards }: { cards: PlayerCard[] }) {
 export function CardDetails({ card, catalog }: { card: PlayerCard; catalog: Catalog }) {
   const items = [
     ['Mùa thẻ', card.season], ['Quốc tịch', card.nationality], ['Câu lạc bộ', card.club], ['Chiều cao / Cân nặng', `${card.height_cm} cm / ${card.weight_kg} kg`],
-    ['Thể hình', card.body], ['Chân thuận', card.foot === 'left' ? 'Trái' : 'Phải'], ['Chân không thuận', `${card.weak_foot}/5`],
+    ['Thể hình', card.body], ['Chân thuận', footLabels[card.foot] ?? '—'], ['Chân không thuận', `${card.weak_foot}/5`],
     ['Kỹ thuật', `${card.skill}/5`], ['Vị trí chính', card.positions[0]], ['Vị trí phụ', card.positions.slice(1).join(', ') || '—'],
-    ['Xu hướng công / thủ', `${card.attack_work} / ${card.defense_work}`], ['Chỉ số ẩn', card.traits.join(', ') || '—'],
+    ['Xu hướng công / thủ', card.attack_work == null && card.defense_work == null ? '—' : `${value(card.attack_work)} / ${value(card.defense_work)}`], ['Chỉ số ẩn', card.traits.join(', ') || '—'],
   ];
   return <div className="stack"><div className="panel-heading"><div><h3>{card.name}</h3><p>{card.club} · {card.nationality}</p></div><span className="badge">{statusLabels[card.status]}</span></div>
-    <div className="inline-metrics"><strong>{card.ovr} OVR</strong><strong>{card.salary} lương</strong><strong>{shortBp(card.bp)} BP</strong></div>
+    <div className="inline-metrics"><strong>{card.ovr} OVR</strong><strong>{card.salary} lương</strong><strong>{card.bp == null ? 'Chưa có giá BP' : `${shortBp(card.bp)} BP`}</strong></div>
+    {card.published_on && <p className="micro">Chỉ số gốc ở mức +1, cấp 1 theo ảnh công bố. Dấu — là dữ liệu chưa có.</p>}
     <PlayerRadar cards={[card]} />
     <dl className="detail-list">{items.map(([label, val]) => <div key={label}><dt>{label}</dt><dd>{val}</dd></div>)}</dl>
     <details><summary>Tất cả chỉ số</summary><dl className="detail-list">{Object.entries(catalog.statistics).map(([key, title]) => <div key={key}><dt>{title}</dt><dd>{value(card.stats[key])}</dd></div>)}</dl></details>
-    <p className="micro">{card.source}</p></div>;
+    <p className="micro">{card.published_on ? <a href={card.source} target="_blank" rel="noreferrer">Ảnh Garena Việt Nam công bố ngày {day(card.published_on)} ↗</a> : card.source}</p></div>;
 }
 
 export function PlayerCompareTable({ cards, catalog }: { cards: PlayerCard[]; catalog: Catalog }) {
