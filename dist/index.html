@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <meta name="description" content="Lên chiến thuật, ráp đội và so sánh kết quả Giả lập xếp hạng hoặc Đá tay trong FC Online.">
+  <title>Sa Bàn FC | Bảng chiến thuật FC Online</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="tactics.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="club.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pitch" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 9h3v6H3m18-6h-3v6h3"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V4m-2 0h4M2 13h2m16 0h2M9 12v2m6-2v2"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M6 7h12c2.2 0 3.3 1.6 3.7 4l1 5.2c.4 2.2-2 3.5-3.5 2L16 15H8l-3.2 3.2c-1.5 1.5-3.9.2-3.5-2l1-5.2C2.7 8.6 3.8 7 6 7Z"/><path d="M7.5 9.5v4m-2-2h4m7-1.5h.01m2 2.7h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h2m4 0h10M9 4v4m5 2v4m-8 2v4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+  <a class="skip-link" href="#board">Đến bảng chiến thuật</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Sa Bàn FC, về đầu trang">
+        <span class="brand-mark"><svg class="icon"><use href="#i-pitch"/></svg></span>
+        <span>Sa Bàn <strong>FC</strong></span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="#board">Chiến thuật</a>
+        <a href="#squad">Đội hình</a>
+        <a href="#journal">Nhật ký</a>
+        <a href="#guide">Hướng dẫn</a>
+      </nav>
+      <button class="saved-trigger" id="open-saved" type="button">
+        <svg class="icon"><use href="#i-save"/></svg><span>Đã lưu</span><span class="saved-count" id="saved-count" hidden></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <h1 id="hero-title">Vào sân <span>có bài.</span></h1>
+        <p>Lên chiến thuật, ráp đội và thử từng thay đổi cho Giả lập xếp hạng hoặc Đá tay trong FC Online.</p>
+        <a class="button button-primary" href="#board"><svg class="icon"><use href="#i-pitch"/></svg>Mở bảng chiến thuật</a>
+      </div>
+    </section>
+
+    <section class="container board" id="board" aria-labelledby="board-title">
+      <header class="section-head">
+        <div>
+          <h2 id="board-title" tabindex="-1">Bảng chiến thuật</h2>
+          <p>Mỗi sơ đồ có một bộ thiết lập riêng cho từng chế độ.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Chế độ thi đấu" id="mode-switch">
+          <button type="button" data-mode="sim" aria-pressed="true"><svg class="icon"><use href="#i-bot"/></svg>Giả lập</button>
+          <button type="button" data-mode="manual" aria-pressed="false"><svg class="icon"><use href="#i-pad"/></svg>Đá tay</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="formation-panel" aria-labelledby="formation-heading">
+          <h3 id="formation-heading">Thư viện sơ đồ</h3>
+          <label class="field library-filter">Lối chơi<select id="style-filter"><option value="all">Tất cả lối chơi</option></select></label>
+          <div class="formation-list" id="formations" role="group" aria-label="Chọn sơ đồ"></div>
+        </aside>
+
+        <section class="pitch-panel" aria-labelledby="pitch-title">
+          <header class="pitch-head">
+            <h3 id="pitch-title">Đội hình xuất phát</h3>
+            <span class="pitch-formation" id="pitch-formation">4-2-3-1</span>
+          </header>
+          <div class="pitch" id="pitch">
+            <div class="pitch-lines" aria-hidden="true">
+              <i class="pitch-half"></i><i class="pitch-circle"></i><i class="pitch-spot"></i>
+              <i class="penalty penalty-top"></i><i class="penalty penalty-bottom"></i>
+              <i class="small-box small-box-top"></i><i class="small-box small-box-bottom"></i>
+            </div>
+            <div class="players" id="players" role="group" aria-label="Chọn vị trí trên sân"></div>
+          </div>
+          <p class="pitch-hint"><svg class="icon"><use href="#i-sliders"/></svg>Chọn một vị trí để xem chiến thuật đơn.</p>
+        </section>
+
+        <section class="detail-panel" id="detail" aria-labelledby="tactic-title">
+          <header class="tactic-head">
+            <p class="tactic-mode" id="tactic-mode">Giả lập xếp hạng</p>
+            <h3 id="tactic-title">Giữ cự ly</h3>
+            <p class="tactic-summary" id="tactic-summary"></p>
+          </header>
+          <div class="detail-tabs" role="tablist" aria-label="Loại thiết lập" id="detail-tabs">
+            <button type="button" id="tab-team" role="tab" data-tab="team" aria-selected="true" aria-controls="panel-team">Chiến thuật đội</button>
+            <button type="button" id="tab-player" role="tab" data-tab="player" aria-selected="false" tabindex="-1" aria-controls="panel-player">Chiến thuật đơn</button>
+          </div>
+          <div id="panel-team" class="tab-panel" role="tabpanel" aria-labelledby="tab-team" tabindex="0"><dl id="team-settings" class="team-settings"></dl></div>
+          <div id="panel-player" class="tab-panel player-details" role="tabpanel" aria-labelledby="tab-player" tabindex="0" hidden></div>
+          <details class="tactic-fit"><summary>Phù hợp với cầu thủ nào?</summary><p id="tactic-fit"></p></details>
+          <div class="tactic-actions">
+            <button type="button" class="button button-primary" id="copy"><svg class="icon"><use href="#i-copy"/></svg><span>Sao chép thiết lập</span></button>
+            <button type="button" class="button icon-button" id="save" aria-label="Lưu chiến thuật" title="Lưu chiến thuật" aria-pressed="false"><svg class="icon"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="tactic-links">
+            <button type="button" class="text-button" id="use-tactic">Dùng cho đội của tôi</button>
+            <button type="button" class="text-button" id="log-tactic">Ghi kết quả thử</button>
+          </div>
+        </section>
+      </div>
+      <noscript><p class="no-script">Bật JavaScript để đổi sơ đồ, xem chỉ dẫn từng vị trí và lưu chiến thuật.</p></noscript>
+    </section>
+
+    <section class="container tool-section" id="squad" aria-labelledby="squad-title">
+      <header class="section-head">
+        <div>
+          <h2 id="squad-title" tabindex="-1">Đội hình của tôi</h2>
+          <p>Dùng chung 11 cầu thủ và sắp vị trí riêng cho Giả lập và Đá tay.</p>
+        </div>
+      </header>
+      <div class="squad-layout">
+        <div class="tool-panel squad-settings">
+          <h3>Thiết lập đội</h3>
+          <label class="field">Team Color <input id="team-color" type="text" maxlength="48" placeholder="VD: Real Madrid"></label>
+          <label class="field">Giới hạn lương <input id="salary-cap" type="number" min="1" max="999" step="1" value="310" required></label>
+          <p class="field-help">Mặc định 310 theo <a href="https://fconline.garena.vn/ban-tin-cap-nhat-04-11-2026/">bản cập nhật 04/11/2026</a>.</p>
+          <div class="splitter"></div>
+          <label class="field">Mẫu Giả lập <select id="squad-sim"></select></label>
+          <label class="field">Mẫu Đá tay <select id="squad-manual"></select></label>
+          <p class="field-help" id="squad-save-status" role="status">Tự lưu trên trình duyệt này.</p>
+        </div>
+        <div class="tool-panel squad-panel">
+          <header class="panel-heading squad-heading">
+            <div><h3>Đội hình xuất phát</h3><p id="squad-formation"></p></div>
+            <label class="field squad-mode">Bố trí theo <select id="squad-mode"><option value="sim">Giả lập</option><option value="manual">Đá tay</option></select></label>
+          </header>
+          <div class="squad-budget">
+            <div class="budget-heading"><span>Lương đội hình</span><strong id="salary-used">0 / 310</strong></div>
+            <progress id="salary-meter" value="0" max="310" aria-label="Lương đội hình"></progress>
+            <p class="field-help" id="salary-feedback" role="status"></p>
+          </div>
+          <div class="roster-heading" aria-hidden="true"><span>Vị trí</span><span>Cầu thủ và mùa thẻ</span><span>Lương</span><span>Đạt màu</span><span></span></div>
+          <div class="roster" id="roster" aria-label="11 vị trí xuất phát"></div>
+          <p class="field-help" id="color-status">Điền Team Color, rồi đánh dấu cầu thủ đủ điều kiện theo game.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container tool-section" id="journal" aria-labelledby="journal-title">
+      <header class="section-head">
+        <div>
+          <h2 id="journal-title" tabindex="-1">Nhật ký thử nghiệm</h2>
+          <p>Giữ nguyên chế độ và sơ đồ, rồi ghi trận trước và sau khi chỉnh để so sánh.</p>
+        </div>
+        <button type="button" class="button button-primary" id="new-match"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Ghi trận đấu</button>
+      </header>
+      <div class="journal-layout">
+        <div class="tool-panel compare-panel">
+          <h3>Trước và sau khi chỉnh</h3>
+          <label class="field" id="experiment-field" hidden>Bài thử <select id="experiment-filter"></select></label>
+          <div id="comparison"></div>
+        </div>
+        <div class="tool-panel match-panel">
+          <header class="panel-heading">
+            <div><h3>Các trận đã ghi</h3><p id="match-total"></p></div>
+            <label class="field compact-field">Chế độ <select id="match-filter"><option value="all">Tất cả</option><option value="sim">Giả lập</option><option value="manual">Đá tay</option></select></label>
+          </header>
+          <ul class="match-list" id="matches"></ul>
+          <button type="button" class="button more-matches" id="more-matches" hidden>Xem thêm trận</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container guide" id="guide" aria-labelledby="guide-title">
+      <div>
+        <h2 id="guide-title">Áp dụng trong game</h2>
+        <p>Các mẫu là điểm khởi đầu để thử với đội của bạn. Hãy dùng cùng một bậc xếp hạng khi so sánh nếu có thể.</p>
+        <ol class="steps">
+          <li>Vào phần chỉnh đội hình trong FC Online và chọn sơ đồ theo mẫu.</li>
+          <li>Đối chiếu mục Chiến thuật đội, rồi mở Chiến thuật đơn để chỉnh từng vị trí.</li>
+          <li>Chơi vài trận với thiết lập ban đầu. Khi thử một chỉnh sửa, giữ nguyên các thiết lập còn lại và ghi kết quả vào cùng bài thử.</li>
+        </ol>
+      </div>
+      <div class="match-note">
+        <h3>Điều cần quan sát</h3>
+        <p id="watch-for"></p>
+        <p id="adjustment"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>Sa Bàn FC là công cụ cộng đồng cho người chơi FC Online.</span>
+    <div>
+      <a href="https://fconline.garena.vn/big-update-gioi-thieu-che-do-gia-lap-manager-mode/">Hướng dẫn Giả lập</a>
+      <a href="https://fconline.garena.vn/gameplay-moi-12th/">Chiến thuật FC Online</a>
+      <a href="https://dc.fconline.garena.vn/lineup">Data Center</a>
+    </div>
+  </footer>
+
+  <dialog id="saved-dialog" class="dialog" aria-labelledby="saved-title">
+    <div class="dialog-head">
+      <h2 id="saved-title">Chiến thuật đã lưu</h2>
+      <form method="dialog"><button class="button icon-button" type="submit" aria-label="Đóng"><svg class="icon"><use href="#i-x"/></svg></button></form>
+    </div>
+    <p class="dialog-info">Danh sách được lưu trong trình duyệt này.</p>
+    <ul class="saved-list" id="saved-list"></ul>
+  </dialog>
+
+  <dialog id="copy-dialog" class="dialog" aria-labelledby="copy-title">
+    <div class="dialog-head">
+      <h2 id="copy-title">Sao chép thiết lập</h2>
+      <form method="dialog"><button class="button icon-button" type="submit" aria-label="Đóng"><svg class="icon"><use href="#i-x"/></svg></button></form>
+    </div>
+    <p class="dialog-info">Chọn và sao chép nội dung bên dưới.</p>
+    <textarea id="copy-text" rows="9" readonly aria-label="Nội dung thiết lập"></textarea>
+  </dialog>
+  <dialog id="reorder-dialog" class="dialog" aria-labelledby="reorder-title">
+    <div class="dialog-head">
+      <h2 id="reorder-title">Đổi vị trí cầu thủ</h2>
+      <form method="dialog"><button class="button icon-button" type="submit" aria-label="Đóng"><svg class="icon"><use href="#i-x"/></svg></button></form>
+    </div>
+    <form id="reorder-form" class="dialog-form">
+      <p class="dialog-info" id="reorder-info"></p>
+      <label class="field">Đổi với <select id="reorder-target" required></select></label>
+      <button type="submit" class="button button-primary">Đổi vị trí</button>
+    </form>
+  </dialog>
+  <dialog id="match-dialog" class="dialog match-dialog" aria-labelledby="match-title">
+    <div class="dialog-head">
+      <h2 id="match-title">Ghi trận đấu</h2>
+      <form method="dialog"><button class="button icon-button" type="submit" aria-label="Đóng"><svg class="icon"><use href="#i-x"/></svg></button></form>
+    </div>
+    <form id="match-form" class="dialog-form">
+      <div class="form-pair">
+        <label class="field">Chế độ <select name="mode" required><option value="sim">Giả lập</option><option value="manual">Đá tay</option></select></label>
+        <label class="field">Sơ đồ <select name="formation" required></select></label>
+      </div>
+      <label class="field">Tên bài thử <input name="experiment" required maxlength="64" list="known-experiments" placeholder="VD: Giảm độ dâng của RB"><datalist id="known-experiments"></datalist></label>
+      <div class="form-pair timing-pair">
+        <label class="field">Giai đoạn <select name="phase" required><option value="before">Trước khi chỉnh</option><option value="after">Sau khi chỉnh</option></select></label>
+        <label class="field">Ngày thi đấu <input name="date" type="date" required></label>
+      </div>
+      <div class="form-pair">
+        <label class="field">Bàn ghi <input name="goalsFor" inputmode="numeric" type="number" min="0" max="99" step="1" required></label>
+        <label class="field">Bàn thua <input name="goalsAgainst" inputmode="numeric" type="number" min="0" max="99" step="1" required></label>
+      </div>
+      <label class="field">Bậc xếp hạng <input name="rank" maxlength="40" placeholder="VD: Huyền thoại III"></label>
+      <label class="field">Ghi chú <textarea name="note" rows="3" maxlength="500" placeholder="Bạn đã chỉnh gì? Có tình huống nào lặp lại?"></textarea></label>
+      <p class="form-error" id="match-error" role="alert" hidden></p>
+      <button type="submit" class="button button-primary">Lưu kết quả</button>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" class="dialog" aria-labelledby="remove-title">
+    <div class="dialog-head">
+      <h2 id="remove-title">Xóa trận đã ghi?</h2>
+      <form method="dialog"><button class="button icon-button" type="submit" aria-label="Đóng"><svg class="icon"><use href="#i-x"/></svg></button></form>
+    </div>
+    <p class="dialog-info" id="remove-description"></p>
+    <div class="confirm-actions">
+      <form method="dialog"><button type="submit" class="button" autofocus>Giữ lại</button></form>
+      <button type="button" class="button button-danger" id="confirm-remove">Xóa trận</button>
+    </div>
+  </dialog>
+  <p class="toast" id="notice" role="status" hidden></p>
+</body>
+</html>
