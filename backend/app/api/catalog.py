@@ -1,6 +1,7 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query
+from pydantic import Field
 from sqlalchemy import case, func, select
 
 from app.api.auth import Db
@@ -19,7 +20,7 @@ from app.models import (
 )
 from app.providers.catalog import search_key
 from app.providers.definitions import GAMEPLAY_ID, ROLE_LABELS, ROLE_OPTIONS
-from app.repositories.catalog import card_data, formations_data
+from app.repositories.catalog import FIFAADDICT_CARD_URL, card_data, formations_data
 from app.schemas import Mode
 from app.services.analysis import fetch_presets, fetch_staff
 
@@ -89,6 +90,8 @@ def players(
     nationality: str = '',
     season: str = '',
     status: str = '',
+    provider: Literal['fifaaddict_vn'] | None = None,
+    card_id: Annotated[list[Annotated[int, Field(ge=1)]] | None, Query(max_length=3)] = None,
     max_salary: Annotated[int, Query(ge=1, le=99)] = 99,
     min_ovr: Annotated[int, Query(ge=1, le=160)] = 1,
     max_bp: Annotated[int | None, Query(ge=0, le=9_000_000_000_000_000)] = None,
@@ -108,6 +111,11 @@ def players(
         conditions.append(PlayerCard.season_code == season)
     if status:
         conditions.append(PlayerCard.status == status)
+    fifaaddict = PlayerCard.source.startswith(FIFAADDICT_CARD_URL, autoescape=True)
+    if provider == 'fifaaddict_vn':
+        conditions.append(fifaaddict)
+    if card_id is not None:
+        conditions.append(PlayerCard.id.in_(card_id))
     if max_bp is not None:
         conditions.append(PlayerCard.bp <= max_bp)
     total = db.scalar(select(func.count(PlayerCard.id)).join(Player).where(*conditions))
@@ -115,7 +123,11 @@ def players(
         select(PlayerCard)
         .join(Player)
         .where(*conditions)
-        .order_by(case((PlayerCard.published_on.is_not(None), 0), else_=1), PlayerCard.ovr.desc(), PlayerCard.id)
+        .order_by(
+            case((PlayerCard.published_on.is_not(None), 0), (fifaaddict, 1), else_=2),
+            PlayerCard.ovr.desc(),
+            PlayerCard.id,
+        )
         .offset((page - 1) * limit)
         .limit(limit)
     ).all()

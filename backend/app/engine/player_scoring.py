@@ -37,10 +37,11 @@ def mean_stats(card: Mapping, *keys: str) -> float | None:
 
 
 def normalized(card: Mapping, feature: str, position: str) -> float | None:
+    partial_snapshot = card.get('published_on') or card.get('fifaaddict')
     if feature in {'weak_foot', 'skill'}:
         return card[feature] / 5
     if feature == 'traits':
-        if card.get('published_on'):
+        if partial_snapshot:
             return None
         relevant = (
             {'Chạy chỗ chủ động', 'Chọn vị trí chắc'} if position == 'ST' else {'Chọn vị trí chắc', 'Phối hợp gần'}
@@ -52,7 +53,7 @@ def normalized(card: Mapping, feature: str, position: str) -> float | None:
         'passing': ('short_pass', 'vision'),
     }
     keys = groups.get(feature, (feature,))
-    if card.get('published_on') and any(key not in card['stats'] for key in keys):
+    if partial_snapshot and any(key not in card['stats'] for key in keys):
         return None
     value = mean_stats(card, *keys)
     return min(value / 140, 1) if value is not None else None

@@ -38,7 +38,9 @@ export default function Builder() {
   const [recognized, setRecognized] = useState<VisibleCard[]>([]);
   const [visionError, setVisionError] = useState('');
   const analysis = useAnalysis(mode);
-  const pool = useApi<PageResult<PlayerCard>>(`/players?limit=12&q=${encodeURIComponent(query)}&position=${encodeURIComponent(position)}&status=${encodeURIComponent(source)}`);
+  const poolParams = new URLSearchParams({ limit: '12', q: query, position });
+  if (source) poolParams.set(source === 'fifaaddict_vn' ? 'provider' : 'status', source);
+  const pool = useApi<PageResult<PlayerCard>>(`/players?${poolParams}`);
   const fingerprint = JSON.stringify({ squad, mode, gameplay, tactic: tactics[mode] });
   const member = squad.members.find((item) => item.slot === selected);
   const current = member ? cards[member.card_id] : undefined;
@@ -129,7 +131,7 @@ export default function Builder() {
           <Panel><div className="panel-heading"><div><h2>Chọn cầu thủ</h2><p>Danh mục thẻ có ghi nguồn dữ liệu.</p></div></div>
             <div className="player-filter"><label className="inline-search"><Search size={17} /><input aria-label="Lọc cầu thủ" value={query} maxLength={100} onChange={(event) => setQuery(event.target.value)} placeholder="Tên cầu thủ" /></label>
               <select aria-label="Vị trí tự nhiên" value={position} onChange={(event) => setPosition(event.target.value)}><option value="">Mọi vị trí</option>{Object.keys(catalog.roles).map((item) => <option key={item}>{item}</option>)}</select></div>
-            <Field label="Nguồn thẻ"><select value={source} onChange={(event) => setSource(event.target.value)}><option value="">Mọi nguồn</option><option value="verified">Đã xác minh</option><option value="demo">Demo</option></select></Field>
+            <Field label="Nguồn thẻ"><select value={source} onChange={(event) => setSource(event.target.value)}><option value="">Mọi nguồn</option><option value="verified">Đã xác minh</option><option value="fifaaddict_vn">FIFAAddict VN</option><option value="demo">Demo</option></select></Field>
             {pool.loading ? <Skeleton /> : pool.error ? <ErrorNotice error={pool.error} /> : pool.data?.items.length ? <div className="player-pool">{pool.data.items.map((card) => <PoolCard key={card.id} card={card} onPlace={() => place(card, selected)} />)}</div>
               : <Empty title="Không có cầu thủ khớp">Thử bỏ bộ lọc vị trí hoặc đổi tên tìm kiếm.</Empty>}
           </Panel></div>

@@ -31,13 +31,16 @@ def evaluate_squad(formation, assigned, tactics, mode, weights, salary_cap, budg
     }
     numeric_scores = [score['score'] for score in slot_scores.values() if score['score'] is not None]
     warnings = detect_conflicts(formation, assigned, tactics, mode)
-    if any(assigned[slot].get('published_on') and score['coverage'] < 100 for slot, score in slot_scores.items()):
+    if any(
+        (assigned[slot].get('published_on') or assigned[slot].get('fifaaddict')) and score['coverage'] < 100
+        for slot, score in slot_scores.items()
+    ):
         warnings.append(
             dict(
                 code='published-coverage',
                 severity='info',
                 title='Một số thẻ thiếu chỉ số thành phần',
-                cause='Nguồn công bố chỉ hiển thị các chỉ số nổi bật của từng thẻ.',
+                cause='Danh mục mới có một phần chỉ số từ nguồn của từng thẻ.',
                 remedy='Xem độ phủ ở từng vị trí trước khi so sánh điểm chiến thuật.',
             )
         )

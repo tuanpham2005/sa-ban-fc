@@ -78,6 +78,8 @@ API nạp 44 thẻ đã đối chiếu từ ảnh công bố của Garena Việt
 
 Dùng bộ lọc **Đã xác minh** ở mục **Cơ sở cầu thủ** và **Xếp đội hình**. Seed lưu ở `database/seeds/garena_vn_cards.json`. Với cơ sở SQL Server đã triển khai, chạy `alembic upgrade head` rồi `python -m app.seed`. Lệnh nạp lặp lại giữ ID của các thẻ đã có. 35 thẻ và HLV demo được gắn nhãn riêng. Các thanh trượt thể hiện tham số Lab. [Trần lương 04/11/2026](https://fconline.garena.vn/ban-tin-cap-nhat-04-11-2026/) · [Chiến thuật 1vs1](https://fconline.garena.vn/gameplay-moi-12th/) · [Chế độ Giả lập](https://fconline.garena.vn/big-update-gioi-thieu-che-do-gia-lap-manager-mode/)
 
+Chọn bộ lọc **FIFAAddict VN** để xem 8 thẻ Việt Nam đã nhập thủ công từ trang chi tiết, gồm các mùa 25VB, 26VB và 26 Legends Match VN. Các thẻ có liên kết đối chiếu và trạng thái chưa xác minh với Garena. Danh mục chỉ đưa vào các chỉ số đã đọc rõ, giữ trống giá BP và những trường còn thiếu. Seed lưu ở `database/seeds/fifaaddict_vn_cards.json`. [Danh mục FIFAAddict Việt Nam](https://vn.fifaaddict.com/fo4db?country=vietnam)
+
 Danh mục thẻ là ảnh chụp tại thời điểm Garena công bố. Những trường chưa có, gồm giá BP, xu hướng công/thủ và nhiều chỉ số thành phần, hiển thị dấu gạch ngang. Điểm phù hợp vị trí lấy các chỉ số có đủ dữ liệu và hiện độ phủ trọng số. Bộ thẻ hiện chưa kết nối dữ liệu TTCN hoặc meta theo thời gian thực. [Garena Data Center](https://dc.fconline.garena.vn/)
 
 ## Kiến trúc và kiểm thử

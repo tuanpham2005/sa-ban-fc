@@ -5,6 +5,8 @@ from sqlalchemy.orm import Session
 from app.models import Formation, GameplayVersion, MetaEntry, PlayerCard, ScoringWeight, TeamColor
 from app.providers.definitions import FORMATION_ROWS
 
+FIFAADDICT_CARD_URL = 'https://vn.fifaaddict.com/fo4db/pid'
+
 
 def card_data(card: PlayerCard) -> dict:
     player = card.player
@@ -35,6 +37,7 @@ def card_data(card: PlayerCard) -> dict:
         status=card.status,
         source=card.source,
         published_on=card.published_on,
+        fifaaddict=card.source.startswith(FIFAADDICT_CARD_URL),
     )
 
 

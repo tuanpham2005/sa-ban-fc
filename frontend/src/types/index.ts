@@ -6,7 +6,7 @@ export interface PlayerCard {
   season: string; ovr: number; salary: number; bp: number | null; height_cm: number; weight_kg: number; body: string;
   foot: string; weak_foot: number; skill: number; positions: string[]; attack_work: number | null; defense_work: number | null;
   stats: Partial<Record<string, number>>; traits: string[]; team_colors: string[]; status: DataStatus; source: string;
-  published_on: string | null;
+  published_on: string | null; fifaaddict: boolean;
 }
 
 export interface Slot { id: string; position: string; x: number; y: number }

@@ -16,25 +16,31 @@ export default function Players() {
   const [checked, setChecked] = useState<number[]>([]);
   const [selected, setSelected] = useState<PlayerCard | null>(null);
   const query = search.get('q') ?? '';
-  const source = search.get('status') ?? '';
-  const url = new URLSearchParams({ q: query, page: String(page), limit: '12', status: source });
+  const provider = search.get('provider') === 'fifaaddict_vn' ? 'fifaaddict_vn' : '';
+  const status = search.get('status') ?? '';
+  const source = provider || status;
+  const url = new URLSearchParams({ q: query, page: String(page), limit: '12', status: provider ? '' : status });
+  if (provider) url.set('provider', provider);
   Object.entries(filters).forEach(([key, value]) => { if (value) url.set(key, value); });
   const results = useApi<PageResult<PlayerCard>>(`/players?${url}`);
   const choices = [
     ['position', 'Vị trí', Object.keys(catalog.roles).map((id) => ({ id, name: id }))], ['club', 'CLB', catalog.clubs],
     ['nationality', 'Quốc tịch', catalog.countries], ['season', 'Mùa thẻ', catalog.seasons],
-    ['status', 'Nguồn', [{ id: 'demo', name: 'Demo' }, { id: 'verified', name: 'Đã xác minh' }, { id: 'unverified', name: 'Chưa xác minh' }]],
+    ['status', 'Nguồn', [{ id: 'verified', name: 'Đã xác minh' }, { id: 'fifaaddict_vn', name: 'FIFAAddict VN' }, { id: 'unverified', name: 'Chưa xác minh' }, { id: 'demo', name: 'Demo' }]],
   ] as const;
   function filter(key: keyof typeof filters, value: string) {
     if (key === 'status') {
       const next = new URLSearchParams(search);
-      if (value) next.set('status', value); else next.delete('status');
+      next.delete('status');
+      next.delete('provider');
+      if (value === 'fifaaddict_vn') next.set('provider', value);
+      else if (value) next.set('status', value);
       setSearch(next, { replace: true });
     } else setFilters({ ...filters, [key]: value });
     setPage(1);
   }
   return <div className="stack"><Heading title="Cơ sở cầu thủ" actions={<Link className="button button--secondary" to={`/comparison${checked.length ? `?players=${checked.join(',')}` : ''}`}>So sánh {checked.length || ''} thẻ</Link>}>
-    Tra cứu chỉ số gốc theo ảnh công bố của Garena Việt Nam. Mở chi tiết thẻ để xem ngày và nguồn.</Heading>
+    Tra cứu chỉ số gốc theo Garena Việt Nam và FIFAAddict VN. Mở chi tiết thẻ để xem nguồn.</Heading>
     <Panel className="stack"><div className="filters"><Field label="Tên cầu thủ"><input value={query} placeholder="Nhập tên…" maxLength={100} onChange={(event) => {
       const next = new URLSearchParams(search);
       if (event.target.value) next.set('q', event.target.value); else next.delete('q');
@@ -52,7 +58,7 @@ export default function Players() {
         <tbody>{results.data.items.map((card) => <tr key={card.id}><td><input type="checkbox" aria-label={`So sánh ${card.name} ${card.season}`} checked={checked.includes(card.id)} disabled={checked.length >= 3 && !checked.includes(card.id)}
           onChange={() => setChecked(checked.includes(card.id) ? checked.filter((id) => id !== card.id) : [...checked, card.id])} /></td>
           <td><button type="button" className="table-player" onClick={() => setSelected(card)}><span className="avatar">{initials(card.name)}</span><span><b>{card.name}</b><small>{card.season} · {card.club}</small></span></button></td>
-          <td>{card.positions.join(' / ')}</td><td><b>{card.ovr}</b></td><td>{card.salary}</td><td>{shortBp(card.bp)}</td><td><span className="badge">{card.published_on ? 'Garena VN' : statusLabels[card.status]}</span></td></tr>)}</tbody></table></div>
+          <td>{card.positions.join(' / ')}</td><td><b>{card.ovr}</b></td><td>{card.salary}</td><td>{shortBp(card.bp)}</td><td><span className="badge">{card.fifaaddict ? 'FIFAAddict VN' : card.published_on ? 'Garena VN' : statusLabels[card.status]}</span></td></tr>)}</tbody></table></div>
       <div className="pager"><Button aria-label="Trang trước" disabled={page <= 1} onClick={() => setPage(page - 1)}><ArrowLeft size={16} /> Trước</Button>
         <span>Trang {page} / {Math.ceil(results.data.total / results.data.limit)}</span><Button aria-label="Trang sau" disabled={page * results.data.limit >= results.data.total} onClick={() => setPage(page + 1)}>Sau <ArrowRight size={16} /></Button></div>
     </Panel> : <Empty title="Không tìm thấy thẻ">Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</Empty>}
@@ -63,15 +69,19 @@ export default function Players() {
 export function Comparison() {
   const catalog = useWorkspace((s) => s.catalog)!;
   const [params, setParams] = useSearchParams();
-  const ids = new Set((params.get('players') || '').split(',').map(Number).filter((id) => id > 0).slice(0, 3));
+  const ids = new Set((params.get('players') || '').split(',').map(Number).filter((id) => Number.isSafeInteger(id) && id > 0).slice(0, 3));
   const all = useApi<PageResult<PlayerCard>>('/players?limit=80');
-  const cards = (all.data?.items ?? []).filter((card) => ids.has(card.id));
+  const missing = [...ids].filter((id) => !all.data?.items.some((card) => card.id === id));
+  const selected = useApi<PageResult<PlayerCard>>(all.data && missing.length ? `/players?${missing.map((id) => `card_id=${id}`).join('&')}` : null);
+  const choices = [...(all.data?.items ?? []), ...(selected.data?.items ?? []).filter((card) => missing.includes(card.id))];
+  const cards = [...ids].flatMap((id) => choices.find((card) => card.id === id) ?? []);
+  const loadError = all.error ?? selected.error;
   return <div className="stack"><Heading title="So sánh cầu thủ" actions={<Link to="/players" className="button button--secondary"><ScanSearch size={17} /> Danh mục cầu thủ</Link>}>Chọn tối đa ba thẻ, kể cả các mùa của cùng một cầu thủ.</Heading>
-    {all.loading ? <Skeleton tall /> : all.error ? <ErrorNotice error={all.error} /> : <Panel className="stack"><div className="form-pair comparison-filters">{[0, 1, 2].map((index) =>
+    {all.loading || selected.loading ? <Skeleton tall /> : loadError ? <ErrorNotice error={loadError} /> : <Panel className="stack"><div className="form-pair comparison-filters">{[0, 1, 2].map((index) =>
       <Field key={index} label={`Thẻ ${index + 1}`}><select value={[...ids][index] || ''} onChange={(event) => {
         const next = [...ids]; next[index] = Number(event.target.value);
         setParams({ players: [...new Set(next.filter(Boolean))].join(',') }, { replace: true });
-      }}><option value="">Chọn thẻ</option>{all.data?.items.map((card) => <option key={card.id} value={card.id}>{card.name} · {card.season}</option>)}</select></Field>)}</div>
+      }}><option value="">Chọn thẻ</option>{choices.map((card) => <option key={card.id} value={card.id}>{card.name} · {card.season}</option>)}</select></Field>)}</div>
       {cards.length ? <PlayerRadar cards={cards} /> : <Empty title="Chưa có thẻ để so sánh">Chọn thẻ ở trên hoặc đánh dấu trong cơ sở cầu thủ.</Empty>}</Panel>}
     {cards.length > 0 && <PlayerCompareTable cards={cards} catalog={catalog} />}
   </div>;

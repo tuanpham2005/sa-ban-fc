@@ -1,0 +1,248 @@
+{
+  "countries": {
+    "VNM": "Việt Nam"
+  },
+  "clubs": {
+    "source-club-unlisted": "Chưa rõ CLB trên thẻ"
+  },
+  "seasons": [
+    {
+      "code": "25VB",
+      "name": "25 Vietnam Best",
+      "cards": [
+        {
+          "player": {
+            "name": "Phạm Xuân Mạnh",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 176,
+            "weight_kg": 70,
+            "body": "Sức khỏe",
+            "foot": "right",
+            "weak_foot": 3,
+            "skill": 3
+          },
+          "positions": [
+            "RB",
+            "RWB",
+            "RM"
+          ],
+          "ovr": 113,
+          "salary": 24,
+          "source": "https://vn.fifaaddict.com/fo4db/pidopybjgzkw",
+          "stats": {
+            "positioning": 118,
+            "stamina": 118,
+            "crossing": 116,
+            "acceleration": 115,
+            "speed": 115,
+            "tackle": 115
+          }
+        },
+        {
+          "player": {
+            "name": "Phan Tuấn Tài",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 176,
+            "weight_kg": 69,
+            "body": "Sức khỏe",
+            "foot": "left",
+            "weak_foot": 3,
+            "skill": 4
+          },
+          "positions": [
+            "LB",
+            "LWB"
+          ],
+          "ovr": 109,
+          "salary": 22,
+          "source": "https://vn.fifaaddict.com/fo4db/pidloqgggyra",
+          "stats": {
+            "crossing": 113,
+            "stamina": 113,
+            "acceleration": 112,
+            "positioning": 112
+          }
+        },
+        {
+          "player": {
+            "name": "Đoàn Văn Hậu",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 185,
+            "weight_kg": 70,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 3,
+            "skill": 3
+          },
+          "positions": [
+            "LB",
+            "LWB"
+          ],
+          "ovr": 109,
+          "salary": 22,
+          "source": "https://vn.fifaaddict.com/fo4db/piddyzbbqrrr",
+          "stats": {
+            "acceleration": 113,
+            "crossing": 113,
+            "heading": 110,
+            "tackle": 110,
+            "interceptions": 110,
+            "stamina": 109
+          }
+        },
+        {
+          "player": {
+            "name": "Dương Hồng Sơn",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 180,
+            "weight_kg": 75,
+            "body": "Nhỏ",
+            "foot": "left",
+            "weak_foot": 3,
+            "skill": 1
+          },
+          "positions": [
+            "GK"
+          ],
+          "ovr": 114,
+          "salary": 22,
+          "source": "https://vn.fifaaddict.com/fo4db/pidmznokmryn",
+          "stats": {
+            "gk_handling": 117,
+            "gk_reflexes": 117,
+            "gk_positioning": 115,
+            "gk_diving": 114,
+            "reactions": 114,
+            "gk_kicking": 102
+          }
+        }
+      ]
+    },
+    {
+      "code": "26VB",
+      "name": "26 Vietnam Best",
+      "cards": [
+        {
+          "player": {
+            "name": "Phạm Đức Huy",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 173,
+            "weight_kg": 69,
+            "body": "Sức khỏe",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 2
+          },
+          "positions": [
+            "CDM",
+            "CM"
+          ],
+          "ovr": 112,
+          "salary": 25,
+          "source": "https://vn.fifaaddict.com/fo4db/pidwnnmzjjwa",
+          "stats": {
+            "balance": 118,
+            "long_pass": 115,
+            "interceptions": 115,
+            "tackle": 114,
+            "long_shots": 113,
+            "stamina": 113
+          }
+        },
+        {
+          "player": {
+            "name": "Quế Ngọc Hải",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 180,
+            "weight_kg": 77,
+            "body": "Nhỏ",
+            "foot": "right",
+            "weak_foot": 3,
+            "skill": 2
+          },
+          "positions": [
+            "CB",
+            "CDM"
+          ],
+          "ovr": 115,
+          "salary": 26,
+          "source": "https://vn.fifaaddict.com/fo4db/pidlooqdvqoz",
+          "stats": {
+            "balance": 122,
+            "long_pass": 117,
+            "marking": 117,
+            "interceptions": 117,
+            "stamina": 109
+          }
+        },
+        {
+          "player": {
+            "name": "Đỗ Hùng Dũng",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 170,
+            "weight_kg": 67,
+            "body": "Trung bình",
+            "foot": "right",
+            "weak_foot": 4,
+            "skill": 4
+          },
+          "positions": [
+            "CM",
+            "CDM"
+          ],
+          "ovr": 115,
+          "salary": 27,
+          "source": "https://vn.fifaaddict.com/fo4db/pidgzzdapgmm",
+          "stats": {
+            "short_pass": 119,
+            "stamina": 119,
+            "long_shots": 118,
+            "long_pass": 117,
+            "shot_power": 117,
+            "vision": 117
+          }
+        }
+      ]
+    },
+    {
+      "code": "26LM",
+      "name": "26 Legends Match VN",
+      "cards": [
+        {
+          "player": {
+            "name": "Lê Công Vinh",
+            "nationality_code": "VNM",
+            "club_id": "source-club-unlisted",
+            "height_cm": 171,
+            "weight_kg": 63,
+            "body": "Trung bình",
+            "foot": "right",
+            "weak_foot": 3,
+            "skill": 4
+          },
+          "positions": [
+            "ST",
+            "CF"
+          ],
+          "ovr": 117,
+          "salary": 27,
+          "source": "https://vn.fifaaddict.com/fo4db/pidqyyyorqjv",
+          "stats": {
+            "acceleration": 121,
+            "finishing": 121,
+            "positioning": 121,
+            "shot_power": 119,
+            "stamina": 114
+          }
+        }
+      ]
+    }
+  ]
+}

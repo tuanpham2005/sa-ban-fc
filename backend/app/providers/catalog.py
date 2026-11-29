@@ -141,11 +141,13 @@ def seed_catalog(db: Session, demo: bool) -> None:
                         rationale=reason,
                     )
                 )
-    seed_published_cards(db, ROOT / 'database' / 'seeds' / 'garena_vn_cards.json')
+    seeds = ROOT / 'database' / 'seeds'
+    seed_card_snapshots(db, seeds / 'garena_vn_cards.json', status='verified')
+    seed_card_snapshots(db, seeds / 'fifaaddict_vn_cards.json', status='unverified')
     db.commit()
 
 
-def seed_published_cards(db: Session, path: Path) -> None:
+def seed_card_snapshots(db: Session, path: Path, *, status: str) -> None:
     data = json.loads(path.read_text(encoding='utf-8'))
     for code, name in data['countries'].items():
         if db.get(Nationality, code) is None:
@@ -157,7 +159,7 @@ def seed_published_cards(db: Session, path: Path) -> None:
         code = season['code']
         if db.get(CardSeason, code) is None:
             db.add(CardSeason(code=code, name=season['name']))
-        published_on = date.fromisoformat(season['published_on'])
+        published_on = date.fromisoformat(season['published_on']) if season.get('published_on') else None
         for entry in season['cards']:
             profile = entry['player']
             search_name = search_key(profile['name'])
@@ -184,7 +186,7 @@ def seed_published_cards(db: Session, path: Path) -> None:
                     season_code=code,
                     ovr=entry['ovr'],
                     salary=entry['salary'],
-                    status='verified',
+                    status=status,
                     source=entry['source'],
                     published_on=published_on,
                     positions=[

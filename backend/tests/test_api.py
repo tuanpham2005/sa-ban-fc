@@ -92,6 +92,28 @@ def test_garena_catalog_and_starter_use_only_published_card_data(client):
     assert recommendation['optimization']['options']
 
 
+def test_fifaaddict_cards_are_filterable_and_keep_shared_player_identity(client):
+    data = client.get('/api/players?provider=fifaaddict_vn').json()
+    assert data['total'] == 8
+    assert all(
+        card['fifaaddict'] and card['status'] == 'unverified' and card['bp'] is None for card in data['items']
+    )
+    right_back = client.get('/api/players?provider=fifaaddict_vn&position=RB').json()['items'][0]
+    assert (right_back['name'], right_back['season'], right_back['salary']) == ('Phạm Xuân Mạnh', '25VB', 24)
+    assert right_back['source'] == 'https://vn.fifaaddict.com/fo4db/pidopybjgzkw'
+    assert right_back['stats']['crossing'] == 116 and 'marking' not in right_back['stats']
+    score = client.get(f'/api/players/{right_back["id"]}/score?position=RB&mode=manager').json()
+    assert score['fit'] == 'primary' and 0 < score['coverage'] < 100
+    assert client.get('/api/players?provider=fifaaddict_vn&status=verified').json()['total'] == 0
+
+    hau_cards = client.get('/api/players?q=doan+van+hau').json()['items']
+    assert [card['season'] for card in hau_cards] == ['26VB', '25VB']
+    assert len({card['player_id'] for card in hau_cards}) == 1
+    pair = client.get('/api/players', params=[('card_id', card['id']) for card in hau_cards]).json()
+    assert pair['items'] == hau_cards
+    assert client.get('/api/players?card_id=0').status_code == 422
+
+
 def test_auth_owner_isolation_stale_writes_and_tactic_versions(client):
     squad = demo(client)
     assert client.post('/api/squads', json=squad).status_code == 401
